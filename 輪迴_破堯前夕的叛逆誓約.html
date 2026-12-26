@@ -1,0 +1,2173 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        輪迴：破堯前夕的叛逆誓約
+    </title>
+    <style>
+        :root { color-scheme: light; --ink:#26334a; --muted:#71809a; --violet:#6558d3; --violet-dark:#5144bd; --mint:#30a98d; --line:#e7eaf3; }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:32px 18px; color:var(--ink); font-family:'微軟正黑體', 'Noto Sans TC', Arial, sans-serif; background:radial-gradient(ellipse at 15% 10%,rgba(255,255,255,.75),transparent 34%),linear-gradient(135deg,#dce7ff 0%,#eee4ff 52%,#d8f3ed 100%); }
+        button { font:inherit; }
+        .container { position:relative; isolation:isolate; width:min(100%,880px); padding:clamp(22px,4vw,42px); overflow:hidden; border:1px solid rgba(255,255,255,.82); border-radius:28px; background:rgba(255,255,255,.94); box-shadow:0 28px 80px rgba(53,61,105,.18); }
+        .title { display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:7px; color:#283552; text-align:center; font-size:clamp(23px,4vw,31px); letter-spacing:.04em; }
+        .title-icon { width:28px; height:28px; flex:none; fill:var(--violet); }
+        .subtitle { margin-bottom:26px; color:var(--muted); text-align:center; font-size:14px; letter-spacing:.08em; }
+        .hud { display:grid; grid-template-columns:minmax(150px,1fr) minmax(190px,1.3fr); gap:12px; margin-bottom:18px; }
+        .money { display:flex; align-items:center; min-height:54px; padding:12px 16px; border:1px solid #ecebfa; border-radius:15px; background:linear-gradient(135deg,#f4f2ff,#faf9ff); color:#4d478f; font-size:14px; font-weight:800; line-height:1.55; }
+        .hunger-card { display:flex; flex-direction:column; justify-content:center; gap:8px; min-width:0; padding:11px 15px; border:1px solid #e5f2ee; border-radius:15px; background:#f5fbf9; }
+        .hunger-heading { display:flex; justify-content:space-between; gap:10px; color:#557568; font-size:12px; font-weight:700; }
+        .hunger { height:10px; overflow:hidden; border-radius:99px; background:#e2ece8; }
+        .hunger-fill { width:40%; height:100%; border-radius:inherit; background:linear-gradient(90deg,#54b99c 0%,#e8c269 58%,#e46f79 100%); transition:width .35s ease; }
+        .hunger-fill.is-critical { box-shadow:0 0 12px rgba(228,111,121,.45); }
+        .journey { position:relative; margin:0 0 22px; padding:17px 20px 15px; border:1px solid var(--line); border-radius:18px; background:linear-gradient(120deg,#fbfcff,#f7f8ff); }
+        .journey-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:17px; }
+        .journey-heading h2 { color:#34415e; font-size:14px; }
+        .journey-heading span { color:#8b93a8; font-size:11px; }
+        .journey-map-scroll { overflow-x:auto; padding:0 2px 7px; scrollbar-color:#d2d2e8 transparent; scrollbar-width:thin; }
+        .journey-steps { position:relative; display:grid; grid-template-columns:repeat(8,minmax(78px,1fr)); min-width:740px; }
+        .journey-rail, .journey-progress { position:absolute; top:13px; left:6.25%; height:3px; border-radius:99px; }
+        .journey-rail { right:6.25%; background:#e1e4ef; }
+        .journey-progress { width:0; background:linear-gradient(90deg,#8b82ec,#42b99b); transition:width .4s ease; }
+        .journey-step { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:7px; color:#9299aa; text-align:center; font-size:11px; transition:color .2s ease; }
+        .journey-dot { display:grid; width:28px; height:28px; place-items:center; border:3px solid #e1e4ef; border-radius:50%; background:#fff; color:#9aa1b1; font-size:11px; font-weight:800; transition:all .25s ease; }
+        .journey-step.is-complete { color:#4d9a88; }
+        .journey-step.is-complete .journey-dot { border-color:#54b99c; background:#54b99c; color:#fff; }
+        .journey-step.is-active { color:#564bc2; font-weight:800; }
+        .journey-step.is-active .journey-dot { transform:scale(1.12); border-color:var(--violet); background:var(--violet); color:white; box-shadow:0 0 0 5px rgba(101,88,211,.12); }
+        .decoration svg { position:absolute; z-index:-1; opacity:.055; pointer-events:none; fill:var(--violet); }
+        .decoration .tl { top:-32px; left:-34px; width:150px; height:150px; }
+        .decoration .br { right:-42px; bottom:-52px; width:210px; height:210px; }
+        .scene-icon { display:flex; align-items:center; justify-content:center; height:78px; margin:0 0 8px; }
+        .scene-icon svg { width:72px; height:72px; fill:#8177e4; filter:drop-shadow(0 8px 12px rgba(101,88,211,.16)); }
+        .story-content { max-height:350px; overflow:auto; margin-bottom:20px; padding:0 5px 2px; color:#46516a; font-size:15px; line-height:1.9; scrollbar-color:#c7c8e8 transparent; scrollbar-width:thin; }
+        .story-content p + p { margin-top:12px; }
+        .story-content h3 { margin-bottom:8px; color:#343f5b; font-size:19px; }
+        .choices { display:grid; grid-template-columns:1fr; gap:10px; }
+        .choice-btn { display:flex; align-items:center; gap:12px; width:100%; min-height:52px; padding:13px 17px; border:1px solid transparent; border-radius:14px; color:#fff; text-align:left; font-weight:700; cursor:pointer; transition:transform .18s ease,box-shadow .18s ease,filter .18s ease; }
+        .choice-btn:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(57,60,120,.17); filter:saturate(1.08); }
+        .choice-btn:focus-visible, .restart-btn:focus-visible { outline:3px solid #f2bd64; outline-offset:3px; }
+        .choice-btn.primary { background:linear-gradient(110deg,#7064dc,#5f53c9); }
+        .choice-btn.secondary { border-color:#e7e4fb; background:linear-gradient(110deg,#9085df,#8174d3); }
+        .choice-btn:nth-child(3n) { background:linear-gradient(110deg,#42ad9b,#319982); }
+        .choice-btn .icon { width:19px; height:19px; flex:none; fill:currentColor; opacity:.95; }
+        .choice-text { line-height:1.5; }
+        .restart-btn { margin-top:8px; padding:12px 19px; border:0; border-radius:11px; background:var(--violet); color:#fff; font-weight:800; cursor:pointer; }
+        .game-tools { display:flex; flex-wrap:wrap; justify-content:center; gap:9px; margin:-4px 0 18px; }
+        .utility-button { padding:9px 13px; border:1px solid #e2e2f2; border-radius:10px; background:#fff; color:#5b5499; font-size:13px; font-weight:700; cursor:pointer; }
+        .utility-button:hover { background:#f5f3ff; }
+        .utility-button:focus-visible { outline:3px solid #f2bd64; outline-offset:3px; }
+        .save-status { min-height:18px; margin:-9px 0 12px; color:#6d7b92; text-align:center; font-size:12px; }
+        .achievements { margin:0 0 20px; overflow:hidden; border:1px solid #e8e7f4; border-radius:15px; background:#fbfbff; }
+        .achievements summary { padding:13px 16px; color:#3d4965; font-size:14px; font-weight:800; cursor:pointer; }
+        .achievement-table-wrap { overflow-x:auto; padding:0 12px 12px; }
+        .achievement-table { width:100%; border-collapse:collapse; color:#56627a; font-size:13px; text-align:left; }
+        .achievement-table th, .achievement-table td { padding:9px 8px; border-top:1px solid #ececf4; }
+        .achievement-table th { color:#858da1; font-size:11px; }
+        .achievement-count { color:#5c52c5; font-weight:800; text-align:center; }
+        .library-open { overflow:hidden; }
+        .ending-library { position:fixed; z-index:180; inset:0; display:grid; place-items:center; padding:clamp(12px,4vw,36px); background:rgba(20,27,48,.58); backdrop-filter:blur(9px); animation:cinema-arrive .2s ease both; }
+        .library-panel { display:flex; flex-direction:column; width:min(100%,720px); max-height:min(86vh,780px); overflow:hidden; border:1px solid rgba(255,255,255,.8); border-radius:24px; background:#fff; box-shadow:0 25px 90px rgba(14,20,42,.35); }
+        .library-header { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:20px 24px; border-bottom:1px solid #ececf4; background:linear-gradient(110deg,#f6f4ff,#f4fbf8); }
+        .library-heading small { display:block; margin-bottom:4px; color:#8179c7; font-size:10px; font-weight:800; letter-spacing:.18em; }
+        .library-heading h2 { color:#2d3955; font-size:21px; }
+        .library-close, .library-back { min-height:40px; padding:9px 13px; border:1px solid #e2e2f0; border-radius:11px; background:#fff; color:#554e91; font-weight:700; cursor:pointer; }
+        .library-close { width:42px; padding:7px; font-size:20px; }
+        .library-close:focus-visible, .library-back:focus-visible, .ending-entry:focus-visible { outline:3px solid #f2bd64; outline-offset:3px; }
+        .library-body { overflow:auto; padding:22px 24px 26px; }
+        .library-summary { margin-bottom:16px; color:#79839a; font-size:13px; line-height:1.65; }
+        .ending-entry-list { display:grid; gap:10px; }
+        .ending-entry { display:flex; align-items:center; justify-content:space-between; gap:16px; width:100%; padding:15px 17px; border:1px solid #e8e8f2; border-radius:15px; background:linear-gradient(110deg,#fff,#f8f8ff); color:#34415c; text-align:left; cursor:pointer; transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease; }
+        .ending-entry:hover { transform:translateY(-1px); border-color:#c9c4f0; box-shadow:0 8px 20px rgba(74,68,140,.1); }
+        .ending-entry-title { display:block; margin-bottom:4px; font-size:15px; font-weight:800; }
+        .ending-entry-description { display:block; color:#7b8499; font-size:12px; line-height:1.6; }
+        .ending-entry-count { flex:none; padding:7px 10px; border-radius:99px; background:#f0efff; color:#5d53bc; font-size:12px; font-weight:800; }
+        .library-empty { padding:28px 18px; border:1px dashed #d9d9e8; border-radius:15px; color:#7a8499; text-align:center; line-height:1.8; }
+        .ending-detail h3 { margin:0 0 15px; color:#353f5c; font-size:23px; }
+        .ending-detail-copy { color:#4c5871; font-size:15px; line-height:1.9; }
+        .ending-detail-copy p + p { margin-top:13px; }
+        .ending-detail .library-back { margin-top:20px; }
+        .ending-cinematic { --ending-a:#152748; --ending-b:#7f8bbb; --ending-glow:#ffe8ad; position:fixed; z-index:100; inset:0; display:grid; place-items:center; overflow:hidden; padding:24px; color:#fff; background:linear-gradient(165deg,var(--ending-a),var(--ending-b) 68%,#d99e93); animation:cinema-arrive .75s cubic-bezier(.2,.8,.2,1) both; }
+        .cinematic-open { overflow:hidden; }
+        .ending-cinematic.ending-completed { --ending-a:#163d48; --ending-b:#5ca598; --ending-glow:#fff0b9; }
+        .ending-cinematic.ending-reject { --ending-a:#292d51; --ending-b:#9a91bb; --ending-glow:#e7e8ff; }
+        .ending-cinematic.ending-guardian { --ending-a:#54375a; --ending-b:#e39c77; --ending-glow:#ffe1a3; }
+        .ending-cinematic.ending-slavery { --ending-a:#241f34; --ending-b:#704b5d; --ending-glow:#e9a58d; }
+        .ending-cinematic.ending-denied { --ending-a:#293044; --ending-b:#77758b; --ending-glow:#d8d9e8; }
+        .ending-cinematic.ending-completed { background:linear-gradient(160deg,#0e343f 0%,#3f7f78 52%,#e2b883 100%); }
+        .ending-cinematic.ending-reject { background:linear-gradient(160deg,#20294b 0%,#65769a 55%,#d1c5dd 100%); }
+        .ending-cinematic.ending-guardian { background:linear-gradient(160deg,#45345a 0%,#a96e71 52%,#f0c58d 100%); }
+        .ending-cinematic.ending-slavery { background:linear-gradient(160deg,#211e30 0%,#593e52 55%,#9c6259 100%); }
+        .ending-cinematic.ending-denied { background:linear-gradient(160deg,#252c40 0%,#626477 55%,#a69aa1 100%); }
+        .cinema-stars { position:absolute; inset:0; opacity:.7; background-image:radial-gradient(2px 2px at 12% 21%,#fff 50%,transparent 55%),radial-gradient(1px 1px at 77% 18%,#fff 50%,transparent 55%),radial-gradient(2px 2px at 88% 39%,#fff 50%,transparent 55%),radial-gradient(1px 1px at 27% 48%,#fff 50%,transparent 55%),radial-gradient(1px 1px at 61% 11%,#fff 50%,transparent 55%); animation:stars-drift 18s linear infinite; }
+        .cinema-shooting-star { position:absolute; top:16%; left:-12%; width:min(28vw,260px); height:2px; transform:rotate(-22deg); background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent); filter:drop-shadow(0 0 6px #fff); animation:shooting-star 6s 1.3s ease-in both; }
+        .cinema-glow { position:absolute; top:12%; left:50%; width:min(58vw,440px); aspect-ratio:1; transform:translate(-50%,45%); border-radius:50%; background:radial-gradient(circle,var(--ending-glow) 0%,color-mix(in srgb,var(--ending-glow),transparent 48%) 27%,transparent 70%); opacity:.85; animation:glow-rise 8s ease-in-out both; }
+        .cinema-horizon { position:absolute; right:-8%; bottom:10%; left:-8%; height:34%; transform:rotate(-3deg); border-radius:50% 50% 0 0; background:linear-gradient(180deg,color-mix(in srgb,var(--ending-b),#23324d 28%),#26334a); box-shadow:0 -22px 50px color-mix(in srgb,var(--ending-glow),transparent 86%); }
+        .cinema-horizon::before { position:absolute; right:-3%; bottom:48%; left:-3%; height:30%; border-radius:50% 50% 0 0; background:color-mix(in srgb,var(--ending-b),#33405a 32%); content:""; }
+        .cinema-city { position:absolute; z-index:1; right:0; bottom:17%; left:0; height:20%; opacity:.68; background:linear-gradient(90deg,transparent 0 7%,#283650 7% 12%,transparent 12% 16%,#283650 16% 21%,transparent 21% 25%,#283650 25% 31%,transparent 31% 39%,#283650 39% 43%,transparent 43% 49%,#283650 49% 55%,transparent 55% 62%,#283650 62% 68%,transparent 68% 73%,#283650 73% 80%,transparent 80% 86%,#283650 86% 93%,transparent 93%); clip-path:polygon(0 100%,0 42%,7% 42%,7% 17%,12% 17%,12% 53%,17% 53%,17% 28%,22% 28%,22% 55%,28% 55%,28% 0,33% 0,33% 48%,40% 48%,40% 24%,45% 24%,45% 56%,51% 56%,51% 13%,56% 13%,56% 49%,64% 49%,64% 31%,70% 31%,70% 54%,77% 54%,77% 8%,82% 8%,82% 48%,90% 48%,90% 22%,95% 22%,95% 52%,100% 52%,100% 100%); }
+        .cinema-city::after { position:absolute; inset:15% 3% 22%; background-image:radial-gradient(2px 3px at 8% 30%,var(--ending-glow) 50%,transparent 60%),radial-gradient(2px 3px at 19% 55%,var(--ending-glow) 50%,transparent 60%),radial-gradient(2px 3px at 30% 22%,var(--ending-glow) 50%,transparent 60%),radial-gradient(2px 3px at 43% 48%,var(--ending-glow) 50%,transparent 60%),radial-gradient(2px 3px at 55% 25%,var(--ending-glow) 50%,transparent 60%),radial-gradient(2px 3px at 68% 53%,var(--ending-glow) 50%,transparent 60%),radial-gradient(2px 3px at 80% 30%,var(--ending-glow) 50%,transparent 60%),radial-gradient(2px 3px at 92% 45%,var(--ending-glow) 50%,transparent 60%); opacity:.7; content:""; }
+        .cinema-landmark { position:absolute; z-index:1; bottom:17%; left:50%; display:none; transform:translateX(-50%); }
+        .ending-success .cinema-landmark { display:block; width:clamp(118px,20vw,210px); height:clamp(100px,21vh,170px); border:3px solid rgba(255,238,196,.52); border-bottom:0; border-radius:100px 100px 0 0; box-shadow:0 0 55px rgba(255,230,170,.24),inset 0 0 35px rgba(255,236,193,.12); animation:gate-appear 1.4s .2s ease-out both; }
+        .ending-success .cinema-city { opacity:.82; }
+        .ending-completed .cinema-city, .ending-reject .cinema-city, .ending-guardian .cinema-city, .ending-slavery .cinema-city { opacity:.18; }
+        .ending-completed .cinema-landmark { display:block; bottom:16%; width:clamp(150px,24vw,240px); height:clamp(105px,19vh,150px); border:3px solid rgba(255,240,192,.72); border-bottom:0; border-radius:8px 8px 0 0; background:linear-gradient(180deg,rgba(255,225,159,.18),rgba(27,65,66,.2)); box-shadow:0 0 50px rgba(255,220,148,.2); animation:home-arrive 1.2s .25s ease-out both; }
+        .ending-completed .cinema-landmark::before { position:absolute; top:-39px; left:-16px; width:calc(100% + 32px); height:42px; clip-path:polygon(50% 0,100% 100%,0 100%); background:rgba(255,231,177,.72); content:""; }
+        .ending-completed .cinema-landmark::after { position:absolute; bottom:0; left:50%; width:28%; height:56%; transform:translateX(-50%); border:2px solid rgba(255,238,191,.72); border-bottom:0; border-radius:28px 28px 0 0; background:radial-gradient(circle at 50% 32%,#fff4c0 0 4px,transparent 6px),linear-gradient(180deg,rgba(255,223,151,.55),rgba(255,214,145,.14)); box-shadow:0 0 34px rgba(255,228,163,.64); animation:window-glow 2.4s ease-in-out infinite alternate; content:""; }
+        .ending-reject .cinema-landmark { display:block; bottom:24%; left:35%; width:28px; height:42px; transform:rotate(-7deg); border:2px solid rgba(232,242,255,.85); border-radius:10px 10px 13px 13px; background:linear-gradient(180deg,#fff5c7,#d7e7ff 55%,rgba(215,231,255,.3)); box-shadow:0 0 25px 8px rgba(211,231,255,.55); animation:lantern-pass 2.8s ease-in-out both; }
+        .ending-reject .cinema-landmark::before { position:absolute; top:-11px; left:5px; width:14px; height:9px; border:2px solid rgba(232,242,255,.82); border-bottom:0; border-radius:10px 10px 0 0; content:""; }
+        .ending-guardian .cinema-landmark { display:block; bottom:16%; left:72%; width:32px; height:clamp(110px,20vh,165px); transform:none; border-radius:50% 50% 4px 4px; background:linear-gradient(90deg,#403c48,#665044); box-shadow:0 0 22px rgba(255,220,164,.14); }
+        .ending-guardian .cinema-landmark::before { position:absolute; top:-63px; left:-48px; width:128px; height:105px; border-radius:52% 48% 48% 50%; background:radial-gradient(ellipse at 48% 65%,#637e67 0 38%,transparent 40%),radial-gradient(ellipse at 22% 50%,#829674 0 32%,transparent 34%),radial-gradient(ellipse at 74% 47%,#718b70 0 34%,transparent 36%); filter:drop-shadow(0 5px 18px rgba(255,232,185,.24)); content:""; animation:tree-sway 4s ease-in-out infinite alternate; }
+        .ending-slavery .cinema-landmark { display:block; right:-12%; bottom:35%; left:-12%; width:auto; height:3px; transform:rotate(-18deg); background:linear-gradient(90deg,transparent 0%,rgba(233,155,131,.1) 22%,#f0a28a 48%,rgba(233,155,131,.36) 52%,transparent 80%); box-shadow:0 0 24px rgba(233,155,131,.58); animation:rift-flicker 2.1s ease-in-out infinite alternate; }
+        .ending-slavery .cinema-glow { opacity:.3; }
+        .ending-reject .cinema-figure.friend { animation:handoff-move 2.8s .2s ease-in-out both; }
+        .ending-reject .cinema-figure.lina { animation-delay:.16s; }
+        .ending-guardian .cinema-figure { animation:figure-arrive 1.2s cubic-bezier(.2,.8,.2,1) both,settle-breathe 3.8s 1.2s ease-in-out infinite; }
+        .ending-slavery .cinema-figure.friend { transform:translateX(35px); opacity:.5; }
+        .cinema-figures { position:absolute; z-index:2; bottom:11%; left:50%; display:flex; align-items:flex-end; gap:clamp(17px,4vw,42px); transform:translateX(-50%); }
+        .cinema-figure { position:relative; width:clamp(42px,6vw,60px); height:clamp(100px,19vh,156px); transform-origin:bottom; background:none; filter:drop-shadow(0 8px 16px rgba(12,18,36,.23)); animation:figure-arrive 1.2s cubic-bezier(.2,.8,.2,1) both; }
+        .cinema-figure::before { position:absolute; z-index:2; top:-24px; left:50%; width:clamp(23px,3.8vw,32px); aspect-ratio:1; transform:translateX(-50%); border-radius:50%; background:#e7c3ad; box-shadow:0 0 15px rgba(255,230,200,.18); content:""; }
+        .cinema-figure::after { position:absolute; inset:0; clip-path:polygon(38% 0,62% 0,68% 12%,80% 22%,100% 62%,88% 66%,74% 42%,68% 58%,77% 100%,56% 100%,50% 66%,44% 100%,23% 100%,32% 58%,26% 42%,12% 66%,0 62%,20% 22%,32% 12%); background:linear-gradient(90deg,#1b253b 0%,#2b3650 64%,#36425b 100%); content:""; }
+        .cinema-figure.lina { height:clamp(86px,16vh,132px); animation-delay:.16s; }
+        .cinema-figure.lina::after { clip-path:polygon(38% 0,62% 0,68% 12%,80% 22%,100% 100%,0 100%,20% 22%,32% 12%); background:linear-gradient(90deg,#473b61,#665879 65%,#78698a); }
+        .cinema-figure.lina::before { background:#f0cbb5; }
+        .cinema-figure.friend { display:none; }
+        .ending-reject .cinema-figure.friend, .ending-slavery .cinema-figure.friend { display:block; }
+        .ending-reject .cinema-figure.lina { transform:translateX(-8px); }
+        .ending-slavery .cinema-figure.lina { transform:translateX(-24px); animation:figure-withdraw 2s ease-in-out both; }
+        .ending-slavery .cinema-figure.friend { transform:translateX(24px); opacity:.65; }
+        .cinema-sparkles { position:absolute; z-index:3; inset:0; pointer-events:none; }
+        .cinema-sparkles i { position:absolute; bottom:8%; left:var(--x); width:5px; height:5px; border-radius:50%; background:var(--ending-glow); box-shadow:0 0 16px 4px color-mix(in srgb,var(--ending-glow),transparent 35%); opacity:0; animation:particle-rise 3.4s ease-out var(--delay) infinite; }
+        .cinema-sparkles i:nth-child(1) { --x:18%; --delay:.2s; }
+        .cinema-sparkles i:nth-child(2) { --x:33%; --delay:1.1s; }
+        .cinema-sparkles i:nth-child(3) { --x:66%; --delay:.7s; }
+        .cinema-sparkles i:nth-child(4) { --x:82%; --delay:1.6s; }
+        .ending-slavery .cinema-sparkles i { background:#e99b83; box-shadow:0 0 14px 3px rgba(233,155,131,.42); }
+        .cinema-copy { position:relative; z-index:4; width:min(100%,620px); margin-top:-32vh; text-align:center; animation:copy-reveal 1.2s .3s both; }
+        .cinema-overline { display:inline-block; margin-bottom:14px; padding:7px 11px; border:1px solid rgba(255,255,255,.28); border-radius:99px; background:rgba(255,255,255,.1); color:#fff1ce; font-size:11px; font-weight:800; letter-spacing:.22em; backdrop-filter:blur(8px); }
+        .cinema-copy h2 { margin-bottom:10px; color:#fff; font-size:clamp(30px,6vw,54px); letter-spacing:.08em; text-shadow:0 5px 24px rgba(15,20,42,.3); }
+        .cinema-copy p { max-width:470px; margin:0 auto; color:rgba(255,255,255,.88); font-size:clamp(14px,2vw,17px); line-height:1.85; text-shadow:0 2px 10px rgba(15,20,42,.3); }
+        .cinema-dismiss { position:absolute; z-index:5; right:22px; bottom:22px; padding:11px 16px; border:1px solid rgba(255,255,255,.55); border-radius:12px; background:rgba(24,32,56,.25); color:#fff; font-weight:700; cursor:pointer; backdrop-filter:blur(10px); transition:background .2s ease,transform .2s ease; }
+        .cinema-dismiss:hover { transform:translateY(-2px); background:rgba(24,32,56,.48); }
+        .cinema-dismiss:focus-visible { outline:3px solid #ffe7a8; outline-offset:3px; }
+        [hidden] { display:none !important; }
+        .start-screen { position:fixed; z-index:20; inset:0; display:flex; align-items:center; justify-content:center; min-height:100vh; padding:clamp(24px,6vw,62px); background:radial-gradient(ellipse at 50% 5%,rgba(255,255,255,.95),transparent 55%),linear-gradient(145deg,#f2efff,#e9f7f3 90%); }
+        .welcome-screen, .opening-screen { width:min(100%,610px); text-align:center; }
+        .start-kicker { margin-bottom:12px; color:#7d75c9; font-size:12px; font-weight:800; letter-spacing:.2em; }
+        .start-title { margin-bottom:10px; color:#293552; font-size:clamp(30px,6vw,48px); letter-spacing:.04em; }
+        .start-copy { max-width:430px; margin:0 auto 25px; color:#68758e; font-size:15px; line-height:1.9; }
+        .cover-art { position:relative; display:grid; height:230px; place-items:center; margin:0 auto 25px; overflow:hidden; border:1px solid rgba(255,255,255,.8); border-radius:24px; background:linear-gradient(180deg,#8189c8 0%,#b7b4dc 48%,#efdbcc 100%); box-shadow:inset 0 -55px 70px rgba(64,62,117,.1),0 15px 35px rgba(75,80,130,.12); }
+        .cover-art::before, .cover-art::after { position:absolute; right:-8%; left:-8%; border-radius:50% 50% 0 0; content:""; }
+        .cover-art::before { bottom:15%; height:35%; background:#777fae; }
+        .cover-art::after { bottom:-24%; height:43%; background:#65769a; }
+        .cover-star { position:absolute; top:28px; left:14%; color:#fff4d3; font-size:23px; animation:star-glow 2.4s ease-in-out infinite alternate; }
+        .cover-moon, .scene-moon { position:absolute; top:23px; right:15%; width:42px; height:42px; border-radius:50%; background:#fff1cd; box-shadow:0 0 28px rgba(255,241,205,.7); }
+        .cover-figure { position:absolute; z-index:1; bottom:22%; width:36px; height:67px; border-radius:22px 22px 11px 11px; background:#494c76; }
+        .cover-figure::before, .cutscene-person::before { position:absolute; top:-23px; left:5px; width:27px; height:27px; border-radius:50%; background:#f3c6ae; content:""; }
+        .cover-figure.friend { left:42%; transform:scale(1.14); background:#4c5675; }
+        .cover-figure.lina { left:54%; bottom:19%; transform:scale(.82); background:#766391; }
+        .cover-figure.pursuer { right:25%; bottom:24%; transform:scale(.8); background:#4f536f; opacity:.78; }
+        .cover-label { position:absolute; z-index:2; right:0; bottom:15px; left:0; color:rgba(255,255,255,.9); font-size:11px; letter-spacing:.18em; }
+        .start-button { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-width:200px; min-height:54px; padding:13px 24px; border:0; border-radius:15px; background:linear-gradient(110deg,#7064dc,#5f53c9); box-shadow:0 10px 22px rgba(97,83,201,.24); color:#fff; font-weight:800; cursor:pointer; transition:transform .18s ease,box-shadow .18s ease; }
+        .start-button:hover { transform:translateY(-2px); box-shadow:0 13px 26px rgba(97,83,201,.3); }
+        .start-button:focus-visible, .skip-button:focus-visible { outline:3px solid #f2bd64; outline-offset:4px; }
+        .opening-screen { animation:fade-in .55s ease both; }
+        .opening-screen h2 { margin-bottom:7px; color:#2e3b57; font-size:23px; }
+        .opening-hint { margin-bottom:17px; color:#7a8499; font-size:13px; }
+        .cutscene { position:relative; height:260px; overflow:hidden; border:1px solid rgba(255,255,255,.8); border-radius:22px; background:linear-gradient(180deg,#252d55 0%,#6a6f9d 58%,#d3af9f 100%); box-shadow:0 16px 36px rgba(40,46,87,.2); }
+        .cutscene::before { position:absolute; right:-15%; bottom:-32%; left:-15%; height:70%; transform:rotate(-5deg); border-radius:50% 50% 0 0; background:#414b70; content:""; }
+        .cutscene::after { position:absolute; z-index:3; inset:0; background:linear-gradient(115deg,transparent 40%,rgba(255,238,194,.18) 51%,transparent 62%); content:""; animation:light-sweep 8s ease-in-out both; pointer-events:none; }
+        .scene-star { position:absolute; top:33px; left:18%; color:#fff3d5; font-size:18px; }
+        .cutscene-person { position:absolute; z-index:2; bottom:20%; width:34px; height:66px; border-radius:20px 20px 10px 10px; background:#333952; }
+        .cutscene-person::before { left:5px; width:25px; height:25px; }
+        .cutscene-lina { left:20%; transform:scale(.83); background:#827096; animation:run-to-safety 8s cubic-bezier(.4,0,.2,1) both; }
+        .cutscene-friend { left:48%; background:#495573; opacity:0; animation:friend-arrives 8s ease both; }
+        .cutscene-pursuer { right:18%; transform:scale(.8); background:#41445e; opacity:.85; animation:pursuers-fade 8s ease both; }
+        .rescue-glow { position:absolute; z-index:1; top:22%; left:43%; width:90px; height:90px; border-radius:50%; background:radial-gradient(circle,rgba(255,241,194,.8),rgba(255,241,194,0)); opacity:0; animation:rescue-light 8s ease both; }
+        .cutscene-caption { position:absolute; z-index:4; right:12px; bottom:13px; left:12px; color:#fff; text-shadow:0 2px 8px #252d55; font-size:14px; font-weight:700; line-height:1.6; }
+        .opening-actions { display:flex; justify-content:center; margin-top:20px; }
+        .skip-button { padding:10px 15px; border:1px solid #dedcf3; border-radius:11px; background:rgba(255,255,255,.78); color:#635bb0; font-weight:700; cursor:pointer; }
+        @keyframes star-glow { from { opacity:.55; transform:scale(.9); } to { opacity:1; transform:scale(1.12); } }
+        @keyframes fade-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+        @keyframes run-to-safety { 0%,17% { left:20%; } 48%,100% { left:42%; } }
+        @keyframes friend-arrives { 0%,28% { opacity:0; transform:translateX(28px); } 42%,100% { opacity:1; transform:translateX(0); } }
+        @keyframes pursuers-fade { 0%,42% { opacity:.85; } 61%,100% { opacity:.12; } }
+        @keyframes rescue-light { 0%,37% { opacity:0; transform:scale(.65); } 52%,72% { opacity:1; transform:scale(1.4); } 100% { opacity:.38; transform:scale(1.8); } }
+        @keyframes light-sweep { 0% { transform:translateX(-90%); opacity:0; } 40% { opacity:1; } 70% { transform:translateX(90%); opacity:.7; } 100% { transform:translateX(110%); opacity:0; } }
+        @keyframes cinema-arrive { from { opacity:0; } to { opacity:1; } }
+        @keyframes stars-drift { from { transform:translateY(0); } to { transform:translateY(-16px); } }
+        @keyframes glow-rise { 0% { transform:translate(-50%,70%) scale(.72); opacity:0; } 34% { opacity:.9; } 100% { transform:translate(-50%,16%) scale(1); opacity:.83; } }
+        @keyframes figure-arrive { from { opacity:0; transform:translateY(30px) scale(.92); } to { opacity:1; transform:translateY(0) scale(1); } }
+        @keyframes figure-withdraw { 0%,25% { opacity:1; transform:translateX(-24px); } 100% { opacity:.38; transform:translateX(-44px); } }
+        @keyframes particle-rise { 0% { opacity:0; transform:translateY(0) scale(.5); } 18% { opacity:.85; } 100% { opacity:0; transform:translateY(-170px) scale(1.4); } }
+        @keyframes copy-reveal { from { opacity:0; transform:translateY(18px); filter:blur(5px); } to { opacity:1; transform:translateY(0); filter:blur(0); } }
+        @keyframes shooting-star { 0% { transform:translate(0,0) rotate(-22deg); opacity:0; } 12% { opacity:.9; } 48% { transform:translate(150vw,46vh) rotate(-22deg); opacity:0; } 100% { transform:translate(150vw,46vh) rotate(-22deg); opacity:0; } }
+        @keyframes gate-appear { from { opacity:0; transform:translate(-50%,20px) scale(.9); } to { opacity:1; transform:translate(-50%,0) scale(1); } }
+        @keyframes home-arrive { from { opacity:0; transform:translate(-50%,16px) scale(.94); } to { opacity:1; transform:translate(-50%,0) scale(1); } }
+        @keyframes window-glow { from { filter:brightness(.78); box-shadow:0 0 18px rgba(255,228,163,.3); } to { filter:brightness(1.3); box-shadow:0 0 42px rgba(255,228,163,.85); } }
+        @keyframes lantern-pass { 0% { left:35%; filter:brightness(.65); } 54% { left:47%; filter:brightness(1.2); } 100% { left:47%; filter:brightness(1); } }
+        @keyframes handoff-move { 0%,20% { opacity:.45; transform:translateX(28px); } 72%,100% { opacity:1; transform:translateX(4px); } }
+        @keyframes tree-sway { from { transform:rotate(-2deg); } to { transform:rotate(2deg); } }
+        @keyframes settle-breathe { 0%,100% { translate:0 0; } 50% { translate:0 -4px; } }
+        @keyframes rift-flicker { from { opacity:.45; filter:brightness(.7); } to { opacity:1; filter:brightness(1.25); } }
+        @media (max-width:560px) {
+            body { align-items:flex-start; padding:14px 10px; }
+            .container { padding:22px 16px; border-radius:21px; }
+            .hud { grid-template-columns:1fr; gap:9px; }
+            .journey { padding:15px 10px 13px; }
+            .journey-heading { padding:0 5px; }
+            .journey-map-scroll { margin:0 -2px; }
+            .journey-step { font-size:10px; }
+            .story-content { max-height:42vh; font-size:14px; }
+            .choice-btn { min-height:50px; padding:12px 14px; }
+            .start-screen { padding:22px 18px; }
+            .cover-art { height:195px; }
+            .cutscene { height:225px; }
+            .cutscene-caption { font-size:12px; }
+            .cinema-copy { margin-top:-26vh; }
+            .cinema-dismiss { right:14px; bottom:14px; }
+        }
+        @media (prefers-reduced-motion:reduce) { *, *::before, *::after { scroll-behavior:auto !important; transition:none !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <section class="start-screen" id="startScreen" aria-label="開始遊戲">
+            <section class="welcome-screen" id="welcomeScreen">
+                <p class="start-kicker">A JOURNEY TO FREEDOM</p>
+                <h1 class="start-title">輪迴：破堯前夕的叛逆誓約</h1>
+                <p class="start-copy">一段關於勇氣、信任與選擇的旅程。陪莉娜離開危險，找到能安心生活的地方。</p>
+                <div class="cover-art" aria-hidden="true"><span class="cover-star">✦</span><span class="cover-moon"></span><span class="cover-figure pursuer"></span><span class="cover-figure friend"></span><span class="cover-figure lina"></span><span class="cover-label">一個承諾，改變一段旅程</span></div>
+                <button class="start-button" id="beginOpening" type="button">開始故事 <span aria-hidden="true">→</span></button>
+                <div class="opening-actions"><button class="utility-button" id="viewEndingsFromStart" type="button">已解鎖結局</button><button class="utility-button" id="loadFromStart" type="button" hidden>讀取上次進度</button></div>
+            </section>
+            <section class="opening-screen" id="openingScreen" aria-live="polite" hidden>
+                <p class="start-kicker">PROLOGUE</p><h2>那一夜，追兵逼近</h2><p class="opening-hint">開場動畫播放中，你可以隨時略過。</p>
+                <div class="cutscene" role="img" aria-label="莉娜逃離追兵，朋友出手救下她，並託付給玩家。">
+                    <span class="scene-moon"></span><span class="scene-star">✦</span><span class="cutscene-person cutscene-pursuer"></span><span class="cutscene-person cutscene-lina"></span><span class="rescue-glow"></span><span class="cutscene-person cutscene-friend"></span>
+                    <p class="cutscene-caption" id="openingCaption">追兵的腳步聲在夜色中逼近，莉娜只能不停奔跑。</p>
+                </div>
+                <div class="opening-actions"><button class="skip-button" id="skipOpening" type="button">略過動畫，開始旅程</button></div>
+            </section>
+        </section>
+        <main class="game-content" id="gameContent" hidden>
+        <h1 class="title"><svg class="title-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 14.8 9.2 22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8L12 2z"/></svg>輪迴：破堯前夕的叛逆誓約</h1>
+        <p class="subtitle">做出選擇，陪她找到安全與自由</p>
+        <div class="game-tools" aria-label="進度控制">
+            <button class="utility-button" id="saveButton" type="button">儲存進度</button>
+            <button class="utility-button" id="loadButton" type="button">讀取進度</button>
+            <button class="utility-button" id="viewEndingsButton" type="button">已解鎖結局</button>
+        </div>
+        <p class="save-status" id="saveStatus" role="status" aria-live="polite"></p>
+        <div class="hud">
+            <div class="money" id="moneyDisplay">金錢: 50</div>
+            <div class="hunger-card">
+                <div class="hunger-heading"><span>莉娜飢餓度</span><span id="hungerValue">40%</span></div>
+                <div class="hunger" role="progressbar" aria-label="莉娜飢餓度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><div id="hungerFill" class="hunger-fill"></div></div>
+            </div>
+        </div>
+        <details class="achievements" id="achievementPanel">
+            <summary>成就收藏・結局紀錄 <span id="achievementTotal">0</span></summary>
+            <div class="achievement-table-wrap">
+                <table class="achievement-table">
+                    <thead><tr><th scope="col">結局成就</th><th scope="col" style="text-align:center">獲得次數</th></tr></thead>
+                    <tbody id="achievementRows"></tbody>
+                </table>
+            </div>
+        </details>
+        <section class="journey" aria-label="旅程進度">
+                    <div class="journey-heading"><h2>旅程簡圖</h2><span id="journeyCaption">第 1 站・聖國立斐爾斯</span></div>
+            <div class="journey-map-scroll" aria-label="可左右滑動查看完整旅程">
+                <div class="journey-steps" id="journeySteps">
+                    <div class="journey-rail" aria-hidden="true"></div><div class="journey-progress" id="journeyProgress" aria-hidden="true"></div>
+                    <div class="journey-step is-active" data-stage="0"><span class="journey-dot">1</span><span>聖國立斐爾斯</span></div>
+                    <div class="journey-step" data-stage="1"><span class="journey-dot">2</span><span>救援準備</span></div>
+                    <div class="journey-step" data-stage="2"><span class="journey-dot">3</span><span>王朝邊境</span></div>
+                    <div class="journey-step" data-stage="3"><span class="journey-dot">4</span><span>食人族荒林</span></div>
+                    <div class="journey-step" data-stage="4"><span class="journey-dot">5</span><span>獸人與矮人</span></div>
+                    <div class="journey-step" data-stage="5"><span class="journey-dot">6</span><span>極地雪山</span></div>
+                    <div class="journey-step" data-stage="6"><span class="journey-dot">7</span><span>自由國度邊境</span></div>
+                    <div class="journey-step" data-stage="7"><span class="journey-dot">8</span><span>自由國度・奧莉安特</span></div>
+                </div>
+            </div>
+        </section>
+        <div class="decoration">
+            <svg class="tl" viewBox="0 0 100 100"><path d="M50 5 L61 39 H97 L67 59 L79 93 L50 73 L21 93 L33 59 L3 39 H39z"/></svg>
+            <svg class="br" viewBox="0 0 100 100"><circle cx="30" cy="30" r="28"/></svg>
+        </div>
+        <div id="sceneIcon" class="scene-icon"></div>
+        <div class="story-content" id="storyContent"></div>
+        <div class="choices" id="choicesContainer"></div>
+        </main>
+    </div>
+    <section class="ending-library" id="endingLibrary" role="dialog" aria-modal="true" aria-labelledby="libraryTitle" hidden>
+        <div class="library-panel">
+            <header class="library-header">
+                <div class="library-heading"><small>STORY ARCHIVE</small><h2 id="libraryTitle">結局收藏</h2></div>
+                <button class="library-close" id="closeEndingLibrary" type="button" aria-label="關閉結局收藏">×</button>
+            </header>
+            <div class="library-body">
+                <p class="library-summary" id="librarySummary"></p>
+                <div class="ending-entry-list" id="endingEntryList"></div>
+                <section class="ending-detail" id="endingDetail" hidden>
+                    <h3 id="endingDetailTitle"></h3>
+                    <div class="ending-detail-copy" id="endingDetailCopy"></div>
+                    <button class="library-back" id="backToEndingList" type="button">← 返回結局收藏</button>
+                </section>
+            </div>
+        </div>
+    </section>
+    <script>
+        const ICON_SVGS = {
+            star: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.3L5.8 20l1-6.1L2 9.2l6.2-.9L12 3l3.8 5.3 6.2.9-4.8 4.7L18.2 20z"/></svg>',
+            heart: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.35-9-7.5C1.5 10 4 6 8 6c2 0 3 1 4 1s2-1 4-1c4 0 6.5 4 5 7.5C19 16.65 12 21 12 21z"/></svg>',
+            spark: '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></svg>',
+            border: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zM3 11h18v2H3zM3 16h18v2H3z"/></svg>',
+            cannibal: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2 4 4 .5-3 2 1 4-4-2-4 2 1-4-3-2L10 6z"/></svg>',
+            orc: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-8 4 4 4-4 4 8H4z"/></svg>',
+            bandits: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6h6l-5 4 2 6-6-3-6 3 2-6-5-4h6z"/></svg>',
+            monster: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c3 0 5 2 5 5 0 3-2 5-5 5s-5-2-5-5c0-3 2-5 5-5zM4 20c2-4 6-6 8-6s6 2 8 6H4z"/></svg>',
+            caravan: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h14v6H2zM20 8h2v10h-2zM16 6h2v12h-2z"/></svg>',
+            caravan_bandits: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6h6l-5 4 2 6-6-3-6 3 2-6-5-4h6z"/></svg>',
+            caravan_monster: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c3 0 5 2 5 5 0 3-2 5-5 5s-5-2-5-5c0-3 2-5 5-5zM4 20c2-4 6-6 8-6s6 2 8 6H4z"/></svg>',
+            merchant: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v2H3zM5 10h14v8H5zM8 12v4h2v-4z"/></svg>',
+            shrine: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 6h-3v7h-8V9H5z"/></svg>',
+            river: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6c6 6 6-6 12 0s6-6 12 0"/></svg>',
+            smuggler: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v4H3zM6 11h12v10H6z"/></svg>',
+            checkpoint: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h20v2H2zM7 11h10v10H7z"/></svg>',
+            home: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 7h-3v8h-10v-8H4z"/></svg>',
+            storm: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a5 5 0 0 1-.5-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H7zm1-5-2 4h3l-1 3 4-5h-3l1-2H8z"/></svg>',
+            traveler: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 9a7 7 0 0 1 14 0H5zm13-12 1.5 1 1.5-1-.5 2 1.5 1.2-2 .1-.5 1.9-.8-1.8-2-.1 1.5-1.3-.2-2z"/></svg>'
+        };
+
+        // 新增變數
+        let hasEscort = false;
+        let safeRoute = false;
+        let pendingNext = null;
+        let weapon = null; // { name:'短劍', bonus:0.06 }
+        let merchantFavor = 0; // 商人行會好感 0-100，初始沒有折扣
+        let banditAlly = false;
+        let travelReturnScene = 'border';
+        let combatPotionBonus = 0;
+        const SAVE_KEY = 'linaFreedomJourney.save.v1';
+        const ACHIEVEMENT_KEY = 'linaFreedomJourney.achievements.v1';
+        const ENDING_ACHIEVEMENTS = [
+            { id: 'ending_success_free', title: '自由新生', description: '護送莉娜進入自由國度奧莉安特。' },
+            { id: 'ending_orliant_denied', title: '城門之外', description: '奧莉安特入境審查未獲批准，旅程止於自由國度邊境。' },
+            { id: 'ending_completed', title: '救援計畫完成', description: '以充分準備為莉娜安排安全的新生活。' },
+            { id: 'ending_reject', title: '求助與合作', description: '把救援交由可信任的援助者接手。' },
+            { id: 'ending_guardian', title: '守護與新生', description: '成為莉娜可靠的監護人，陪她安心長大。' },
+            { id: 'ending_slavery', title: '背信的代價', description: '做出背叛莉娜的選擇，承擔其後果。' }
+        ];
+        let achievementCounts = Object.fromEntries(ENDING_ACHIEVEMENTS.map(achievement => [achievement.id, 0]));
+        let currentSceneName = 'intro';
+        let currentRoadEventId = null;
+        let gameStarted = false;
+        let gameOverMessage = '';
+        let endingTimer = null;
+
+        function loadAchievementCounts() {
+            try {
+                const stored = JSON.parse(localStorage.getItem(ACHIEVEMENT_KEY) || '{}');
+                ENDING_ACHIEVEMENTS.forEach(({ id }) => {
+                    const count = Number(stored[id]);
+                    achievementCounts[id] = Number.isSafeInteger(count) && count >= 0 ? count : 0;
+                });
+            } catch (error) {
+                achievementCounts = Object.fromEntries(ENDING_ACHIEVEMENTS.map(achievement => [achievement.id, 0]));
+            }
+        }
+
+        function renderAchievements() {
+            const rows = document.getElementById('achievementRows');
+            const total = document.getElementById('achievementTotal');
+            if (!rows || !total) return;
+            rows.replaceChildren();
+            let totalEarned = 0;
+            ENDING_ACHIEVEMENTS.forEach(achievement => {
+                const row = document.createElement('tr');
+                const titleCell = document.createElement('td');
+                const countCell = document.createElement('td');
+                titleCell.textContent = `${achievement.title} — ${achievement.description}`;
+                countCell.className = 'achievement-count';
+                countCell.textContent = String(achievementCounts[achievement.id] || 0);
+                row.append(titleCell, countCell);
+                rows.appendChild(row);
+                totalEarned += achievementCounts[achievement.id] || 0;
+            });
+            total.textContent = `（累計 ${totalEarned} 次）`;
+            updateEndingLibraryButtons();
+        }
+
+        function updateEndingLibraryButtons() {
+            const unlocked = ENDING_ACHIEVEMENTS.filter(achievement => (achievementCounts[achievement.id] || 0) > 0).length;
+            ['viewEndingsFromStart', 'viewEndingsButton'].forEach(id => {
+                const button = document.getElementById(id);
+                if (button) button.textContent = `已解鎖結局 ${unlocked}/${ENDING_ACHIEVEMENTS.length}`;
+            });
+        }
+
+        function renderEndingLibrary() {
+            const list = document.getElementById('endingEntryList');
+            const summary = document.getElementById('librarySummary');
+            const unlocked = ENDING_ACHIEVEMENTS.filter(achievement => (achievementCounts[achievement.id] || 0) > 0);
+            summary.textContent = unlocked.length
+                ? `已解鎖 ${unlocked.length} / ${ENDING_ACHIEVEMENTS.length} 個結局。點選任一項可隨時重讀故事，不會影響目前進度。`
+                : '目前尚未解鎖結局。完成任一結局後，就能在這裡隨時重讀故事。';
+            list.replaceChildren();
+            if (!unlocked.length) {
+                const empty = document.createElement('p');
+                empty.className = 'library-empty';
+                empty.textContent = '第一個結局正在等待你探索。完成故事後，解鎖的結局會收藏在這裡。';
+                list.appendChild(empty);
+                return;
+            }
+            unlocked.forEach(achievement => {
+                const entry = document.createElement('button');
+                entry.className = 'ending-entry';
+                entry.type = 'button';
+                const text = document.createElement('span');
+                const title = document.createElement('span');
+                const description = document.createElement('span');
+                const count = document.createElement('span');
+                title.className = 'ending-entry-title';
+                title.textContent = achievement.title;
+                description.className = 'ending-entry-description';
+                description.textContent = achievement.description;
+                text.append(title, description);
+                count.className = 'ending-entry-count';
+                count.textContent = `獲得 ${achievementCounts[achievement.id]} 次`;
+                entry.append(text, count);
+                entry.addEventListener('click', () => showEndingLibraryDetail(achievement.id));
+                list.appendChild(entry);
+            });
+        }
+
+        function showEndingLibraryDetail(endingId) {
+            const achievement = ENDING_ACHIEVEMENTS.find(item => item.id === endingId);
+            const ending = gameStories[endingId];
+            if (!achievement || !ending || !(achievementCounts[endingId] > 0)) return;
+            document.getElementById('endingDetailTitle').textContent = achievement.title;
+            const copy = document.getElementById('endingDetailCopy');
+            copy.replaceChildren();
+            ending.text.split('\n\n').forEach(paragraph => {
+                const p = document.createElement('p');
+                p.textContent = paragraph;
+                copy.appendChild(p);
+            });
+            document.getElementById('endingEntryList').hidden = true;
+            document.getElementById('endingDetail').hidden = false;
+            document.getElementById('backToEndingList').focus({ preventScroll: true });
+        }
+
+        function openEndingLibrary() {
+            const library = document.getElementById('endingLibrary');
+            if (!library) return;
+            libraryReturnFocus = document.activeElement;
+            renderEndingLibrary();
+            document.getElementById('endingEntryList').hidden = false;
+            document.getElementById('endingDetail').hidden = true;
+            library.hidden = false;
+            document.documentElement.classList.add('library-open');
+            document.getElementById('closeEndingLibrary').focus({ preventScroll: true });
+        }
+
+        function closeEndingLibrary() {
+            document.getElementById('endingLibrary').hidden = true;
+            document.documentElement.classList.remove('library-open');
+            if (libraryReturnFocus && typeof libraryReturnFocus.focus === 'function') libraryReturnFocus.focus({ preventScroll: true });
+        }
+
+        function setSaveStatus(message, isError = false) {
+            const status = document.getElementById('saveStatus');
+            if (!status) return;
+            status.textContent = message;
+            status.style.color = isError ? '#b44a5a' : '';
+        }
+
+        function saveProgress() {
+            if (!gameStarted) {
+                setSaveStatus('開始旅程後即可儲存進度。', true);
+                return false;
+            }
+            const saveData = {
+                version: 1,
+                savedAt: new Date().toISOString(),
+                currentSceneName,
+                currentRoadEventId,
+                pendingNext,
+                travelReturnScene,
+                money,
+                hunger,
+                hasEscort,
+                safeRoute,
+                weapon,
+                combatPotionBonus,
+                merchantFavor,
+                banditAlly,
+                gameOverMessage
+            };
+            try {
+                localStorage.setItem(SAVE_KEY, JSON.stringify(saveData));
+                localStorage.setItem(ACHIEVEMENT_KEY, JSON.stringify(achievementCounts));
+                setSaveStatus(`進度已儲存・${new Date().toLocaleTimeString()}`);
+                updateLoadButtons();
+                return true;
+            } catch (error) {
+                setSaveStatus('無法寫入瀏覽器儲存空間，請檢查隱私設定或儲存空間。', true);
+                return false;
+            }
+        }
+
+        function updateLoadButtons() {
+            let hasSave = false;
+            try { hasSave = Boolean(localStorage.getItem(SAVE_KEY)); } catch (error) { /* 儲存空間可能被瀏覽器封鎖 */ }
+            const startButton = document.getElementById('loadFromStart');
+            if (startButton) startButton.hidden = !hasSave;
+            return hasSave;
+        }
+
+        function recordEndingAchievement(endingId) {
+            if (!ENDING_ACHIEVEMENTS.some(achievement => achievement.id === endingId)) return;
+            achievementCounts[endingId] = (achievementCounts[endingId] || 0) + 1;
+            renderAchievements();
+            try { localStorage.setItem(ACHIEVEMENT_KEY, JSON.stringify(achievementCounts)); } catch (error) { /* 當次遊戲仍保留在記憶體 */ }
+            setSaveStatus(`獲得結局成就「${ENDING_ACHIEVEMENTS.find(achievement => achievement.id === endingId).title}」！`);
+        }
+
+        function loadSavedGame() {
+            let saveData;
+            try {
+                const raw = localStorage.getItem(SAVE_KEY);
+                if (!raw) {
+                    setSaveStatus('找不到已儲存的進度。', true);
+                    return false;
+                }
+                saveData = JSON.parse(raw);
+            } catch (error) {
+                setSaveStatus('存檔無法讀取，可能已損毀或瀏覽器停用儲存功能。', true);
+                return false;
+            }
+            if (!saveData || typeof saveData !== 'object' || Array.isArray(saveData)) {
+                setSaveStatus('存檔格式不正確，請重新開始。', true);
+                return false;
+            }
+            const validScene = typeof saveData.currentSceneName === 'string' && Boolean(gameStories[saveData.currentSceneName]);
+            const validEvent = saveData.currentRoadEventId == null || roadEvents.some(event => event.id === saveData.currentRoadEventId);
+            if (saveData.version !== 1 || !validScene || !validEvent || !Number.isFinite(saveData.money) || !Number.isFinite(saveData.hunger)) {
+                setSaveStatus('存檔版本不相容或資料不完整，請重新開始。', true);
+                return false;
+            }
+            currentSceneName = saveData.currentSceneName;
+            currentRoadEventId = saveData.currentRoadEventId || null;
+            pendingNext = typeof saveData.pendingNext === 'string' && gameStories[saveData.pendingNext] ? saveData.pendingNext : null;
+            travelReturnScene = typeof saveData.travelReturnScene === 'string' && gameStories[saveData.travelReturnScene] ? saveData.travelReturnScene : 'border';
+            money = Math.max(0, Math.floor(saveData.money));
+            hunger = Math.max(0, Math.min(100, saveData.hunger));
+            hasEscort = Boolean(saveData.hasEscort);
+            safeRoute = Boolean(saveData.safeRoute);
+            weapon = saveData.weapon && typeof saveData.weapon.name === 'string' && Number.isFinite(saveData.weapon.bonus)
+                ? { name: saveData.weapon.name.slice(0, 30), bonus: Math.max(-0.15, Math.min(0.7, saveData.weapon.bonus)) }
+                : null;
+            combatPotionBonus = Number.isFinite(saveData.combatPotionBonus) ? Math.max(0, Math.min(0.35, saveData.combatPotionBonus)) : 0;
+            merchantFavor = Math.max(0, Math.min(100, Number(saveData.merchantFavor) || 0));
+            banditAlly = Boolean(saveData.banditAlly);
+            gameOverMessage = typeof saveData.gameOverMessage === 'string' ? saveData.gameOverMessage : '';
+            gameStarted = true;
+            document.getElementById('startScreen').hidden = true;
+            document.getElementById('gameContent').hidden = false;
+            updateHUD();
+            if (gameOverMessage) showGameOver(gameOverMessage);
+            else if (currentRoadEventId) {
+                const event = roadEvents.find(item => item.id === currentRoadEventId);
+                if (!event || !pendingNext) {
+                    currentRoadEventId = null;
+                    renderScene(currentSceneName);
+                } else renderRoadEvent(event, pendingNext);
+            } else renderScene(currentSceneName);
+            setSaveStatus(`已讀取進度${saveData.savedAt ? `・${new Date(saveData.savedAt).toLocaleString()}` : ''}`);
+            return true;
+        }
+
+        function startFreshGame() {
+            gameStarted = true;
+            document.getElementById('startScreen').hidden = true;
+            document.getElementById('gameContent').hidden = false;
+            resetGameState();
+            updateHUD();
+            renderScene('intro');
+        }
+
+        function hideEndingAnimation() {
+            if (endingTimer) clearTimeout(endingTimer);
+            endingTimer = null;
+            document.getElementById('endingCinematic')?.remove();
+            document.documentElement.classList.remove('cinematic-open');
+            const nextChoice = document.querySelector('#choicesContainer button');
+            if (nextChoice) nextChoice.focus({ preventScroll: true });
+        }
+
+        function showEndingAnimation(endingId) {
+            const ending = ENDING_ACHIEVEMENTS.find(item => item.id === endingId);
+            if (!ending) return;
+            hideEndingAnimation();
+            const themes = {
+                ending_success_free: { theme: 'ending-success', line: '天色轉亮，新的家園就在前方。' },
+                ending_completed: { theme: 'ending-completed', line: '避難所的窗燈亮起，新的生活有了著落。' },
+                ending_reject: { theme: 'ending-reject', line: '一盞燈交到援助者手中，求助的訊息終於送達。' },
+                ending_guardian: { theme: 'ending-guardian', line: '樹蔭下的日常，慢慢長成安穩的未來。' },
+                ending_slavery: { theme: 'ending-slavery', line: '裂開的光影提醒你，背信的代價無法抹去。' },
+                ending_orliant_denied: { theme: 'ending-denied', line: '城門仍在眼前，通往新生活的道路卻暫時關上。' }
+            }[endingId];
+
+            const layer = document.createElement('section');
+            layer.id = 'endingCinematic';
+            layer.className = `ending-cinematic ${themes.theme}`;
+            layer.setAttribute('role', 'dialog');
+            layer.setAttribute('aria-modal', 'true');
+            layer.setAttribute('aria-label', `${ending.title}結局動畫`);
+            const scenery = document.createElement('div');
+            scenery.setAttribute('aria-hidden', 'true');
+            scenery.innerHTML = '<div class="cinema-stars"></div><span class="cinema-shooting-star"></span><div class="cinema-glow"></div><div class="cinema-horizon"></div><div class="cinema-city"></div><div class="cinema-landmark"></div><div class="cinema-figures"><span class="cinema-figure guide"></span><span class="cinema-figure lina"></span><span class="cinema-figure friend"></span></div><div class="cinema-sparkles"><i></i><i></i><i></i><i></i></div>';
+            const copy = document.createElement('div');
+            copy.className = 'cinema-copy';
+            const overline = document.createElement('span');
+            overline.className = 'cinema-overline';
+            overline.textContent = '結局達成・成就解鎖';
+            const title = document.createElement('h2');
+            title.textContent = ending.title;
+            const description = document.createElement('p');
+            description.textContent = themes.line;
+            copy.append(overline, title, description);
+            const dismiss = document.createElement('button');
+            dismiss.className = 'cinema-dismiss';
+            dismiss.type = 'button';
+            dismiss.textContent = '繼續看結局　→';
+            dismiss.addEventListener('click', hideEndingAnimation);
+            layer.append(scenery, copy, dismiss);
+            document.documentElement.classList.add('cinematic-open');
+            document.body.appendChild(layer);
+            dismiss.focus({ preventScroll: true });
+
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            endingTimer = setTimeout(hideEndingAnimation, reducedMotion ? 1200 : 7800);
+        }
+
+        const roadEvents = [
+            { id: 'bandits', title: '遇到土匪', text: '一路上你遇到一群土匪，他們要求通行費或搶劫。', choices: [
+                { text: '交錢（-20 金錢）', effect: (s)=> { s.money -= 20; } },
+                { text: '反抗（可能受傷）', effect: (s)=> { s.hunger -= 15; const r = Math.random(); if (r < 0.2) { s.money = 0; } else if (r < 0.6) { s.money += 30; } else { s.money = Math.max(0, s.money - 10); } } }
+            ]},
+            { id: 'monster', title: '怪物襲擊', text: '黑暗中突然衝出怪物，你必須應付。', choices: [
+                    { text: '戰鬥（可能獲得獎勵）', effect: (s)=> { /* handled inline to use weapon */ },
+                    },
+                    { text: '逃跑（消耗體力）', effect: (s)=> { s.hunger -= 20; } }
+            ]},
+                { id: 'merchant', title: '路邊商人', text: '有個商人在路邊擺攤賣物品，可能有食物或武器可買。', choices: [
+                    { text: '離開攤位', effect: (s)=> {} }
+                ]},
+            { id: 'caravan_bandits', title: '被土匪劫掠的商隊', text: '你發現一隊正被土匪劫掠的商隊，倘若救援可能能獲得補給或賞金。', choices: [
+                { text: '救援商隊（獲得免費食物）', effect: (s)=> { s.hunger += 30; if (Math.random() < 0.7) s.money += 25; } },
+                { text: '視而不見', effect: (s)=> { s.money -= 5; } }
+            ]},
+            { id: 'caravan_monster', title: '被怪物襲擊的商隊', text: '你發現一隊正被怪物襲擊的商隊，救援可獲得補給（主要為食物）。', choices: [
+                { text: '救援商隊（獲得免費食物）', effect: (s)=> { s.hunger += 30; } },
+                { text: '視而不見', effect: (s)=> { s.money -= 5; } }
+            ]},
+            { id: 'storm', title: '山路暴雨', text: '天色驟暗，暴雨沖刷山路。前方有一座廢棄的石屋，也可以趁雨勢變小後繼續趕路。', choices: [
+                { text: '躲進石屋（飢餓度 +10%）' },
+                { text: '冒雨繼續（飢餓度 +20%）' }
+            ]},
+            { id: 'traveler', title: '熱心的旅人', text: '一位前往北方的旅人看見你們疲憊的樣子，主動分享沿途的消息與補給。', choices: [
+                { text: '接受食物補給與路況情報' },
+                { text: '婉拒好意，保持低調' }
+            ]},
+            { id: 'cannibal_market', title: '荒林邊緣的臨時市集', text: '林地入口有一處由旅人和部族商販組成的臨時市集。攤上的肉乾價格便宜，但保存方式看起來可疑；另一種密封乾糧比較貴，來源也較可靠。', choices: [
+                { text: '買便宜肉乾（-5 金錢，有機會已經腐壞）' },
+                { text: '買密封乾糧（-15 金錢，安全但較貴）' },
+                { text: '不買，直接進入荒林' }
+            ]}
+        ];
+
+        const REGIONAL_MONSTERS = {
+            border: { title: '邊境石像魔物', text: '王朝邊境的古老石像忽然亮起紅光，石甲魔物從關卡旁甦醒，擋住了道路。' },
+            cannibal_territory: { title: '荒林孢子獸', text: '腐葉下竄出一隻長滿菌傘的野獸，牠循著食物氣味朝你們逼近。' },
+            orc_escort: { title: '山道裂爪獸', text: '山道邊的岩縫傳來尖銳嘶鳴，裂爪獸突然撲向隊伍。' },
+            dwarf_kingdom: { title: '地底晶甲獸', text: '矮人礦坑深處傳來震動，一隻披著晶石甲殼的魔獸撞破岩壁。' },
+            dwarf_kingdom_alone: { title: '洞穴影獸', text: '洞窟裡的燈火逐一熄滅，影獸從隧道暗處悄然逼近。' },
+            dwarf_escort_conflict: { title: '雪線狼魔', text: '一道巨大的狼影越過山脊，朝你們和矮人守衛共同撲來。' },
+            polar_mountains: { title: '極地雪怪', text: '暴風雪中浮現一雙冰藍色眼睛，雪怪踏碎冰層，封住了山道。' },
+            free_kingdom_border: { title: '霜翼魔物', text: '接近自由國度時，一頭霜翼魔物掠過城牆，俯衝向通往奧莉安特的官道。' },
+            orliant_gate: { title: '城門前的盤查', text: '抵達奧莉安特外城時，守衛正在嚴格核對入境文件與庇護名額。' },
+            ending_success_free: { title: '官道伏擊魔物', text: '就在奧莉安特城門出現在眼前時，官道旁的魔物從雪堆中竄出，做最後一次攔截。' }
+        };
+
+        const MERCHANT_INVENTORIES = {
+            border: [
+                { id: 'bread', name: '黑麥麵包', price: 12, type: 'food', satiety: 20 },
+                { id: 'jerky', name: '燻肉乾', price: 20, type: 'food', satiety: 32 },
+                { id: 'short_sword', name: '短劍', price: 55, type: 'weapon', bonus: 0.06 },
+                { id: 'healing_potion', name: '小型回春藥水', price: 32, type: 'food', satiety: 25 }
+            ],
+            forest: [
+                { id: 'mushroom_stew', name: '野菇燉湯', price: 10, type: 'food', satiety: 24, spoiledChance: 0.3 },
+                { id: 'smoked_meat', name: '粗鹽煙燻肉', price: 14, type: 'food', satiety: 28 },
+                { id: 'antidote', name: '解毒藥水', price: 24, type: 'potion', satiety: 12 },
+                { id: 'woodsman_axe', name: '獵人手斧', price: 48, type: 'weapon', bonus: 0.1 }
+            ],
+            mountain: [
+                { id: 'hot_stew', name: '保溫肉湯', price: 22, type: 'food', satiety: 38 },
+                { id: 'warming_potion', name: '暖身藥水', price: 28, type: 'food', satiety: 30 },
+                { id: 'ice_axe', name: '登山冰斧', price: 75, type: 'weapon', bonus: 0.16 },
+                { id: 'courage_potion', name: '勇氣藥水', price: 42, type: 'potion', combatBonus: 0.16 }
+            ],
+            dwarf: [
+                { id: 'forge_bread', name: '爐烤黑麵包', price: 14, type: 'food', satiety: 30 },
+                { id: 'healing_draught', name: '矮人治療藥水', price: 36, type: 'food', satiety: 42 },
+                { id: 'warhammer', name: '矮人戰鎚', price: 95, type: 'weapon', bonus: 0.2 },
+                { id: 'rune_tonic', name: '符文勇氣藥劑', price: 48, type: 'potion', combatBonus: 0.2 }
+            ],
+            free: [
+                { id: 'fresh_meal', name: '新鮮午餐', price: 18, type: 'food', satiety: 34 },
+                { id: 'healing_draught', name: '治療藥水', price: 35, type: 'food', satiety: 40 },
+                { id: 'steel_sword', name: '精鋼長劍', price: 120, type: 'weapon', bonus: 0.24 },
+                { id: 'champion_tonic', name: '勇者藥劑', price: 55, type: 'potion', combatBonus: 0.22 }
+            ]
+        };
+
+        function getMerchantRegion(sceneName) {
+            if (sceneName === 'cannibal_territory') return 'forest';
+            if (sceneName === 'border') return 'border';
+            if (['dwarf_kingdom', 'dwarf_kingdom_alone', 'dwarf_respected', 'dwarf_challenges', 'dwarf_passage_orc'].includes(sceneName)) return 'dwarf';
+            if (['polar_mountains', 'polar_beast_fight', 'polar_beast_win', 'polar_beast_retreat', 'dwarf_passage'].includes(sceneName)) return 'mountain';
+            if (['free_kingdom_border', 'orliant_gate', 'ending_success_free', 'ending_orliant_denied'].includes(sceneName)) return 'free';
+            return 'border';
+        }
+
+        function getMerchantDiscount() {
+            return Math.min(0.3, Math.max(0, merchantFavor) * 0.003);
+        }
+
+        function getMerchantPrice(basePrice) {
+            return Math.max(1, Math.round(basePrice * (1 - getMerchantDiscount())));
+        }
+
+        function buildMerchantChoices(sceneName) {
+            const stock = MERCHANT_INVENTORIES[getMerchantRegion(sceneName)] || MERCHANT_INVENTORIES.border;
+            return [
+                ...stock.map(item => ({
+                    itemId: item.id,
+                    text: `購買${item.name}（-${getMerchantPrice(item.price)} 金錢）`
+                })),
+                { text: '不買，離開攤位' }
+            ];
+        }
+
+        function findMerchantItem(itemId) {
+            for (const stock of Object.values(MERCHANT_INVENTORIES)) {
+                const item = stock.find(candidate => candidate.id === itemId);
+                if (item) return item;
+            }
+            return null;
+        }
+
+        const gameStories = {
+            intro: {
+                icon: 'star',
+                text: `故事從聖國立斐爾斯開始。朋友帶著莉娜躲進你的住處，暫時甩開追兵，但她仍需要安全的落腳處與足夠食物。朋友把信交給你：「拜託你帶她離開聖國，前往自由國度奧莉安特，讓她能自己選擇未來。」你決定怎麼做？`,
+                choices: [
+                    { text: '開始救援計畫（籌錢、找路線）', next: 'plan' },
+                    { text: '先帶她回家安頓（暫時安全）', next: 'take_home' },
+                    { text: '不介入，結束故事', next: 'ending_reject' }
+                ]
+            },
+
+            plan: {
+                icon: 'checkpoint',
+                text: `你們已經安排好暫時的落腳處。現在可以陪莉娜去安全市集做短工、買食物，或繼續前往王朝邊境。若想先打探路線、讀信或休息，再開啟「其他準備」。`,
+                choices: [
+                    { text: '陪莉娜到安全市集做短工（+30 金錢，飢餓度 +20%）', next: 'work', money: 30, hunger: -15 },
+                    { text: '買食物（-10 金錢，降低飢餓度）', next: 'plan', money: -10, hunger: 30 },
+                    { text: '繼續前往神聖王朝邊境（飢餓度 +10%）', next: 'border', hunger: -5, travel: true },
+                    { text: '其他準備：打探路線、讀信或休息', next: 'preparations' }
+                ]
+            },
+
+            preparations: {
+                icon: 'checkpoint',
+                text: `選一項準備後會回到這個選單；打探路線和讀信都能再次查看，準備完成後再回到出發計畫即可。`,
+                choices: [
+                    { text: '去舊瞭望塔打探／重新確認安全路線', next: 'old_watchtower', hunger: -5 },
+                    { text: '重新閱讀朋友留下的信', next: 'friend_letter' },
+                    { text: '到旅店歇腳（-12 金錢，降低飢餓度）', next: 'roadside_inn', money: -12, hunger: 25 },
+                    { text: '私下找走私者（可能是叛徒）', next: 'traitor_smuggler', money: -5 },
+                    { text: '完成救援計畫（需要 120 金錢）', next: 'ending_completed', requiredMoney: 120 },
+                    { text: '回到出發計畫', next: 'plan' }
+                ]
+            },
+
+            old_watchtower: {
+                icon: 'border',
+                text: `守望者替你重新確認溪谷和巡邏時刻，並把路線標在地圖上。記下這條路後，下一次出發可避開一場突發路途事件；需要時也能再回來核對。`,
+                choices: [
+                    { text: '記下路線，繼續其他準備', next: 'preparations', effect: () => { safeRoute = true; } },
+                    { text: '回到其他準備', next: 'preparations' }
+                ]
+            },
+
+            roadside_inn: {
+                icon: 'home',
+                text: `旅店主人替莉娜準備了熱湯和乾淨的毯子。她終於能好好休息一晚；你也從主人口中得知，北方有願意收留難民的城鎮。`,
+                choices: [ { text: '休息完畢，回到其他準備', next: 'preparations' } ]
+            },
+
+            friend_letter: {
+                icon: 'heart',
+                text: `你重新展開朋友留下的信：「莉娜很勇敢，但她不該獨自承擔大人的決定。請先聽她的想法，再一起商量下一步。北方的自由國度有學校和庇護所，商人行會也有幾位可信的成員。」每次重讀都能再次確認路線與行會線索，也提醒你尊重莉娜自己的選擇。`,
+                choices: [
+                    { text: '記下行會線索，繼續其他準備', next: 'preparations', effect: () => { merchantFavor = Math.min(100, merchantFavor + 10); } },
+                    { text: '收好信，繼續其他準備', next: 'preparations' }
+                ]
+            },
+
+            work: {
+                icon: 'heart',
+                text: `莉娜選擇在熟悉的市集幫忙整理貨物，你全程陪在附近，確保環境安全。她靠自己的勞動換到報酬，也決定工作結束後先好好休息。`,
+                choices: [ { text: '回到計畫', next: 'plan' } ]
+            },
+
+            traitor_smuggler: {
+                icon: 'smuggler',
+                text: `這名走私者表面上願意幫忙，但你覺得他有些可疑。他要價便宜但可能會設下陷阱。`,
+                choices: [
+                    { text: '冒險信任（省錢但風險）', next: 'smuggler_betray', money: -30 },
+                    { text: '不信任，回到其他準備', next: 'preparations' }
+                ]
+            },
+
+            smuggler_betray: {
+                icon: 'bandits',
+                text: `走私者設下陷阱，導致你被跟蹤，損失一些金錢並被迫改路。`,
+                choices: [ { text: '硬闖換路（消耗）', next: 'border', money: -10, hunger: -10 } ]
+            },
+
+            border: {
+                icon: 'border',
+                text: `你來到神聖王朝的邊境，邊防森嚴，走私路線危險重重。要穿越這段路，你會被引導前往邊境附近的更荒涼地帶。`,
+                choices: [
+                    { text: '繼續前往食人族領地（冒險）', next: 'cannibal_territory', travel: true },
+                    { text: '在邊境驛站做短工或買食物', next: 'travel_stop' },
+                    { text: '暫時撤退回城', next: 'plan' }
+                ]
+            },
+
+            cannibal_territory: {
+                icon: 'cannibal',
+                text: `荒涼的林地中彌漫著血腥與古老圖騰的氣息。你得悄悄接近或面對他們的領袖。`,
+                choices: [
+                    { text: '挑戰食人族之王', next: 'cannibal_fight' },
+                    { text: '到入口營地短工或補充食物', next: 'travel_stop' },
+                    { text: '偷偷繞道，繼續往北走', next: 'polar_mountains', travel: true, hunger: -10 }
+                ]
+            },
+
+            travel_stop: {
+                icon: 'home',
+                text: `你們在路旁的驛站暫歇。莉娜可以接一些安全、短暫的搬運工作，也可以用旅費購買食物；休整後會回到剛才停下的路段。`,
+                choices: [
+                    { text: '莉娜做短工（+20 金錢，飢餓度 +15%）', next: 'travel_stop', money: 20, hunger: -10 },
+                    { text: '買熱食（-8 金錢，降低飢餓度）', next: 'travel_stop', money: -8, hunger: 25 },
+                    { text: '查看本地旅行商店（各地商品不同）', openMerchant: true },
+                    { text: '休整完畢，繼續原本路線', resumeTravel: true }
+                ]
+            },
+
+            cannibal_fight: {
+                icon: 'cannibal',
+                text: `你與食人族之王對峙，這場戰鬥將決定你之後的命運。`,
+                choices: [
+                    { text: '與之決一死戰', next: 'resolve_cannibal_fight' },
+                    { text: '撤退並放棄此路線', next: 'plan', hunger: -15 }
+                ]
+            },
+
+            resolve_cannibal_fight: {
+                icon: 'monster',
+                text: `正在決鬥……`,
+                choices: [ { text: '查看結果', next: 'fight_result', fight: true } ]
+            },
+
+            fight_result: {
+                icon: 'orc',
+                text: `戰鬥結果會依隨機與狀態判定。`,
+                choices: [ { text: '繼續', next: 'orc_presentation' } ]
+            },
+
+            orc_presentation: {
+                icon: 'orc',
+                text: `你把食人族之王的頭顱帶到獸人王朝作為談判籌碼。獸人王朝的領主非常高興，她決定派出最強的戰士護送你們，以保安全。`,
+                choices: [
+                    { text: '接受獸人護送（較安全）', next: 'orc_escort' , money: 0 },
+                    { text: '婉拒護送（自由但危險）', next: 'attempt_escape' }
+                ]
+            },
+
+            orc_escort: {
+                icon: 'orc',
+                text: `獸人王朝派出她最強的戰士作為護衛。你們在強力護送下前往下一段路程，路上的危險會大幅降低。`,
+                choices: [ { text: '在護送下出發', next: 'dwarf_escort_conflict', effect: ()=>{ hasEscort = true; }, travel: true } ]
+            },
+
+            attempt_escape: {
+                icon: 'river',
+                text: `你帶著莉娜出發了，路程仍有不可預期的危險。你決定前往矮人帝國，那裡可能有更安全的庇護所。`,
+                choices: [ { text: '前往矮人帝國', next: 'dwarf_kingdom_alone', travel: true } ]
+            },
+
+            dwarf_kingdom: {
+                icon: 'orc',
+                text: `經過漫長的旅途，你們終於來到了矮人帝國的邊界——一個由雄偉山脈環繞、挖掘進山體內的地下城市。矮人們看起來警惕但好客。你向他們解釋了你的處境，他們願意提供暫時的庇護。`,
+                choices: [
+                    { text: '接受矮人帝國的庇護（補充體力）', next: 'dwarf_challenges', hunger: 30, money: -10 },
+                    { text: '到矮人工坊商店購買裝備與藥水', openMerchant: true },
+                    { text: '感謝後繼續前進', next: 'dwarf_passage' }
+                ]
+            },
+
+            dwarf_escort_conflict: {
+                icon: 'monster',
+                text: `當你帶著獸人戰士進入矮人帝國時，矮人的警衛立刻板起臉來。他們用帶著敵意的眼光看著獸人，低聲談論著"入侵者"和"獵物"之類的詞語。領袖走上前來，用不客氣的語氣說："獸人不受歡迎。我們矮人帝國與獸人朝代有著古老的仇恨。"`,
+                choices: [
+                    { text: '允許獸人戰士與矮人決鬥來證明價值', next: 'orc_dwarf_duel' },
+                    { text: '試圖調解，說明獸人是你的盟友', next: 'dwarf_mediation' },
+                    { text: '請獸人戰士在城外等候', next: 'dwarf_kingdom_alone' }
+                ]
+            },
+
+            orc_dwarf_duel: {
+                icon: 'monster',
+                text: `獸人戰士接受了挑戰。矮人帝國最強的戰士走出來與她對峙。整個大廳陷入緊張的沉默……`,
+                choices: [ { text: '查看決鬥結果', next: 'orc_dwarf_result' } ]
+            },
+
+            orc_dwarf_result: {
+                icon: 'heart',
+                text: `經過一場激烈的對戰，獸人戰士展現了令人印象深刻的力量與技巧。矮人戰士雖然沒有落敗，但明顯被壓制。觀看的矮人們開始鼓掌，他們的領袖點了點頭，表示尊敬。"看來我們低估了你們，"領袖說，"獸人也有勇士的尊嚴。你們可以進入矮人帝國。"`,
+                choices: [ { text: '進入矮人帝國接受庇護', next: 'dwarf_respected', hunger: 30, money: -10 } ]
+            },
+
+            dwarf_mediation: {
+                icon: 'heart',
+                text: `你向矮人領袖解釋了獸人戰士如何幫助你們逃脫，以及她如何保護了莉娜的安全。你提到古老的仇恨無法改變，但勇氣和正義是共通的。領袖聽後陷入沉思，最後說："或許是時候放下過去的成見了。"他轉向獸人戰士，說："歡迎進入矮人帝國。"`,
+                choices: [ { text: '進入矮人帝國接受庇護', next: 'dwarf_respected', hunger: 30, money: -10 } ]
+            },
+
+            dwarf_respected: {
+                icon: 'orc',
+                text: `在獸人戰士的陪伴下，你們被帶入了矮人帝國的深處。矮人們對獸人的態度逐漸轉變，開始用敬意看待她。在鍛造廠裡，你被邀請參加一個特殊的測試。`,
+                choices: [
+                    { text: '接受挑戰', next: 'dwarf_fight_special' },
+                    { text: '禮貌拒絕，繼續前進', next: 'dwarf_passage_orc' }
+                ]
+            },
+
+            dwarf_fight_special: {
+                icon: 'monster',
+                text: `你與矮人冠軍開始決鬥……`,
+                choices: [ { text: '查看結果', next: 'dwarf_result' } ]
+            },
+
+            dwarf_passage_orc: {
+                icon: 'border',
+                text: `離開矮人帝國時，獸人戰士突然停下腳步。她轉向你說："我在這裡的使命已經完成。你現在已經足夠強大，可以自己保護那個女孩。"她指向前方的路，"自由國度就在北方。去那裡，給她一個真正的未來。"她轉身走向來時的路，消失在地下通道中。`,
+                choices: [
+                    { text: '感謝獸人戰士，繼續前往自由國度', next: 'free_kingdom_border', travel: true, effect: ()=>{ hasEscort = false; } }
+                ]
+            },
+
+            dwarf_kingdom_alone: {
+                icon: 'home',
+                text: `你請獸人戰士在城外等候。當你進入矮人帝國後，矮人們對你的態度變得友善起來。"不帶那些野蠻人進來，明智的選擇，"一位矮人商人說。你接受了他們的庇護。`,
+                choices: [
+                    { text: '接受矮人帝國的庇護（補充體力）', next: 'dwarf_challenges', hunger: 30, money: -10 },
+                    { text: '到矮人工坊商店購買裝備與藥水', openMerchant: true },
+                    { text: '感謝後等待獸人戰士的信息', next: 'dwarf_warrior_await' }
+                ]
+            },
+
+            dwarf_warrior_await: {
+                icon: 'border',
+                text: `經過幾天的等待，獸人戰士終於在城門前出現。但她的表情很嚴肅。"矮人已經發現莉娜的身份，"她警告說，"他們想將她交給神聖王朝領取賞金。我們必須立即離開。"`,
+                choices: [
+                    { text: '立即逃離，獸人將在大門前阻擋追兵', next: 'dwarf_escape_conflict' }
+                ]
+            },
+
+            dwarf_escape_conflict: {
+                icon: 'monster',
+                text: `當你帶著莉娜衝出城門時，矮人警衛試圖阻止你們。獸人戰士擋在你們身前，與警衛們對峙。"走！"她對你大喊，"我會在這裡延遲他們！"她拔出武器，準備與迎面而來的矮人戰士戰鬥。`,
+                choices: [
+                    { text: '與獸人並肩戰鬥', next: 'dwarf_gate_battle' },
+                    { text: '犧牲獸人逃脫', next: 'escape_without_orc' }
+                ]
+            },
+
+            dwarf_gate_battle: {
+                icon: 'monster',
+                text: `你和獸人戰士並肩作戰，奮力對抗矮人警衛。在一陣激烈的交戰後，你們終於突破了防線。獸人戰士受了傷，但仍然堅定地說："快走，別回顧。"`,
+                choices: [
+                    { text: '逃離矮人帝國領地', next: 'free_kingdom_border', travel: true, money: -20, hunger: -20 }
+                ]
+            },
+
+            escape_without_orc: {
+                icon: 'spark',
+                text: `你帶著莉娜拔腿就跑，留下獸人戰士獨自對抗矮人警衛。她的喊聲漸漸消失在身後。你成功逃脫了，但心中充滿了罪惡感——你背棄了那位曾救過你的勇士。`,
+                choices: [
+                    { text: '逃離矮人帝國領地，心感悔疚', next: 'free_kingdom_border', travel: true, money: 0, hunger: -15, effect: ()=>{ hasEscort = false; } }
+                ]
+            },
+
+            dwarf_challenges: {
+                icon: 'orc',
+                text: `在矮人帝國的鍛造廠，你被邀請參加一項測試——與矮人格鬥冠軍比賽。贏了會獲得報酬和敬重，輸了也沒有懲罰。`,
+                choices: [
+                    { text: '接受挑戰', next: 'dwarf_fight' },
+                    { text: '禮貌拒絕，繼續前進', next: 'dwarf_passage' }
+                ]
+            },
+
+            dwarf_fight: {
+                icon: 'monster',
+                text: `戰鬥開始……`,
+                choices: [ { text: '查看結果', next: 'dwarf_result' } ]
+            },
+
+            dwarf_result: {
+                icon: 'heart',
+                text: `無論勝敗，矮人們都尊敬你的勇氣。領袖給了你一份禮物：一張通往下一個國家的安全通行證。`,
+                choices: [ { text: '接受禮物並出發', next: 'dwarf_passage', money: 50 } ]
+            },
+
+            dwarf_passage: {
+                icon: 'border',
+                text: `離開矮人帝國後，前方是通往北方的極地雪山。山脈另一側就是自由國度奧莉安特；若要進入國境，就得先穿過冰雪封鎖的山道。`,
+                choices: [
+                    { text: '整備後進入極地雪山', next: 'polar_mountains', travel: true },
+                    { text: '在山腳驛站做短工或買食物', next: 'travel_stop' }
+                ]
+            },
+
+            polar_mountains: {
+                icon: 'monster',
+                text: `暴雪覆蓋山道，風雪中不時傳來沉重的腳步聲。這是抵達自由國度前最艱難的一段路；遠處有雪怪的身影，也能沿著冰谷尋找較安全的通道。`,
+                choices: [
+                    { text: '追蹤雪怪，清出山道', next: 'polar_beast_fight' },
+                    { text: '沿冰谷小心穿越', next: 'free_kingdom_border', travel: true, hunger: -10 },
+                    { text: '到山腳營地工作或買食物', next: 'travel_stop' }
+                ]
+            },
+
+            polar_beast_fight: {
+                icon: 'monster',
+                text: `一頭巨大的雪怪從冰霧中現身，擋住了山道。莉娜躲到岩壁後，你必須決定如何應對。`,
+                choices: [
+                    { text: '迎戰雪怪（依飢餓度與武器判定）', fight: true, fightWinNext: 'polar_beast_win', fightLoseNext: 'polar_beast_retreat' },
+                    { text: '避開牠，繞冰谷前往自由國度', next: 'free_kingdom_border', travel: true, hunger: -15 }
+                ]
+            },
+
+            polar_beast_win: {
+                icon: 'spark',
+                text: `雪怪倒退回冰霧深處，山道終於暢通。你們找到一批遺留的登山補給，莉娜也能稍作休息。`,
+                choices: [ { text: '帶上補給，繼續前往自由國度', next: 'free_kingdom_border', hunger: 15, travel: true } ]
+            },
+
+            polar_beast_retreat: {
+                icon: 'river',
+                text: `你們沒有擊退雪怪，只能沿著山壁撤到較安全的冰谷。追兵和風雪仍在身後，必須把握空檔繼續前進。`,
+                choices: [ { text: '沿冰谷繼續前往自由國度', next: 'free_kingdom_border', hunger: -10, travel: true } ]
+            },
+
+            free_kingdom_border: {
+                icon: 'river',
+                text: `翻越雪山後，黎明照亮自由國度奧莉安特的邊境。邊境守衛確認你們已抵達國境，但提醒你們仍須接受入境與庇護審查。`,
+                choices: [
+                    { text: '沿官道前往奧莉安特入境關卡', next: 'orliant_gate', travel: true },
+                    { text: '在邊境驛站做短工或買食物', next: 'travel_stop' }
+                ]
+            },
+
+            orliant_gate: {
+                icon: 'checkpoint',
+                text: `自由國度奧莉安特就在關卡之後。你們已抵達奧莉安特國門，但庇護名額有限，守衛必須審查申請、旅費與可信任的引薦。審查可能通過，也可能遭拒；若未獲許可，你們便無法進入國境。`,
+                choices: [
+                    { text: '提交庇護申請，接受入境審查（結果未定）', admissionAttempt: true },
+                    { text: '先留在自由國度邊境驛站整備', next: 'travel_stop' }
+                ]
+            },
+
+            ending_orliant_denied: {
+                icon: 'border',
+                text: `審查最終沒有通過。奧莉安特的城門在你們面前緩緩合上，守衛承諾會保留申請紀錄，卻無法讓你們在此刻入境。你們暫時留在自由國度邊境，莉娜仍有機會尋求新的援助，但這趟旅程只能先停在城門之外。\n\n＝＝＝ 結局成就：城門之外 ＝＝＝`,
+                choices: [ { text: '重新開始', next: 'intro' } ]
+            },
+
+            ending_success_free: {
+                icon: 'heart',
+                text: `你們終於獲准進入自由國度奧莉安特。在經歷漫長而危險的旅途後，莉娜終於能安心呼吸自由的空氣。\n\n這裡有安全的住處、學校與可靠的援助者。莉娜逐漸成長為獨立、自信的年輕女性，並由她自己決定未來的道路。\n\n你在奧莉安特找到工作，莉娜也結交了新的朋友。聖國立斐爾斯的追捕與旅途中的恐懼，終於成為過去。\n\n＝＝＝ 結局成就：自由新生 ＝＝＝`,
+                choices: [ { text: '重新開始', next: 'intro' } ]
+            },
+
+            ending_completed: {
+                icon: 'heart',
+                text: `你靠著工作、補給與可靠情報，湊足了救援所需的資源，並替莉娜找到安全住處與新的身分。\n\n她終於不用再害怕明天，而你也明白，真正的救援是讓她能選擇自己的未來。\n\n＝＝＝ 結局成就：救援計畫完成 ＝＝＝`,
+                choices: [ { text: '重新開始', next: 'intro' } ]
+            },
+
+            ending_reject: {
+                icon: 'spark',
+                text: `你評估後發現自己暫時沒有足夠能力獨自帶莉娜離開，於是把線索交給可信任的救援組織，請他們安排安全住所。這段旅程先在此停下，但求助與合作，仍然是一種負責任的選擇。\n\n＝＝＝ 結局成就：求助與合作 ＝＝＝`,
+                choices: [ { text: '重新開始', next: 'intro' } ]
+            },
+
+            take_home: {
+                icon: 'home',
+                text: `你決定把莉娜帶回家收養，暫時給她遮風避雨與照顧。你面臨了人生中最重要的抉擇。`,
+                choices: [
+                    { text: '成為可靠的監護人，陪她安心長大', next: 'ending_guardian' },
+                    { text: '背叛她，將她賣回神聖王朝成奴隸', next: 'ending_slavery' }
+                ]
+            },
+
+            ending_guardian: {
+                icon: 'heart',
+                text: `你為莉娜安排安全住處、教育與可靠的監護支持，也一直尊重她的意願。多年後，她成長為獨立、自信的年輕女性，選擇自己的道路，後來你們莉娜成為了你的妻子。\n\n你們在小城裡有了安穩的生活。莉娜不必再害怕追兵，你跟莉娜過著幸福的生活。\n\n＝＝＝ 結局成就：蘿莉控 ＝＝＝`,
+                choices: [ { text: '重新開始', next: 'intro' } ]
+            },
+
+            ending_slavery: {
+                icon: 'spark',
+                text: `你背叛了莉娜的信任，把她交還給神聖王朝。賞金沒有帶來安寧，反而讓你不斷想起自己做出的選擇。\n\n多年後你仍為此後悔，但莉娜已經離開你的生活。\n\n＝＝＝ 結局成就：背信的代價 ＝＝＝`,
+                choices: [ { text: '重新開始', next: 'intro' } ]
+            }
+
+            // 額外場景：神秘神殿與過河
+        };
+
+        // 資源狀態
+        let money = 50;
+        let hunger = 60; // 內部飽足值：下降代表莉娜更餓，0 時無法繼續
+        let openingTimers = [];
+
+        function startOpening() {
+            document.getElementById('welcomeScreen').hidden = true;
+            document.getElementById('openingScreen').hidden = false;
+            const caption = document.getElementById('openingCaption');
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const timings = reducedMotion ? [700, 1400, 2200] : [2400, 5200, 8200];
+            const lines = [
+                '追兵的腳步聲在夜色中逼近，莉娜只能不停奔跑。',
+                '朋友及時趕到，擋住追兵，帶她逃離危險。',
+                '「拜託你，帶她去安全的地方。」朋友把莉娜託付給你。'
+            ];
+            openingTimers.forEach(clearTimeout);
+            openingTimers = [];
+            lines.forEach((line, index) => {
+                openingTimers.push(setTimeout(() => { caption.textContent = line; }, timings[index]));
+            });
+            openingTimers.push(setTimeout(startGame, reducedMotion ? 2800 : 9000));
+        }
+
+        function startGame() {
+            openingTimers.forEach(clearTimeout);
+            openingTimers = [];
+            startFreshGame();
+        }
+
+        document.getElementById('beginOpening').addEventListener('click', startOpening);
+        document.getElementById('skipOpening').addEventListener('click', startGame);
+        document.getElementById('loadFromStart').addEventListener('click', loadSavedGame);
+        document.getElementById('saveButton').addEventListener('click', saveProgress);
+        document.getElementById('loadButton').addEventListener('click', loadSavedGame);
+        document.getElementById('viewEndingsFromStart').addEventListener('click', openEndingLibrary);
+        document.getElementById('viewEndingsButton').addEventListener('click', openEndingLibrary);
+        document.getElementById('closeEndingLibrary').addEventListener('click', closeEndingLibrary);
+        document.getElementById('backToEndingList').addEventListener('click', () => {
+            document.getElementById('endingDetail').hidden = true;
+            document.getElementById('endingEntryList').hidden = false;
+            document.querySelector('#endingEntryList button')?.focus({ preventScroll: true });
+        });
+        document.getElementById('endingLibrary').addEventListener('click', event => {
+            if (event.target.id === 'endingLibrary') closeEndingLibrary();
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && !document.getElementById('endingLibrary').hidden) closeEndingLibrary();
+            else if (event.key === 'Escape' && document.getElementById('endingCinematic')) hideEndingAnimation();
+        });
+
+        const JOURNEY_STAGES = [
+            new Set(['intro', 'take_home']),
+            new Set(['plan', 'preparations', 'travel_stop', 'work', 'traitor_smuggler', 'smuggler_betray', 'old_watchtower', 'roadside_inn', 'friend_letter', 'ending_completed', 'ending_reject', 'ending_guardian', 'ending_slavery']),
+            new Set(['border']),
+            new Set(['cannibal_territory', 'cannibal_fight', 'resolve_cannibal_fight', 'fight_result']),
+            new Set(['orc_presentation', 'orc_escort', 'attempt_escape', 'dwarf_kingdom', 'dwarf_escort_conflict', 'orc_dwarf_duel', 'orc_dwarf_result', 'dwarf_mediation', 'dwarf_respected', 'dwarf_fight_special', 'dwarf_passage_orc', 'dwarf_kingdom_alone', 'dwarf_warrior_await', 'dwarf_escape_conflict', 'dwarf_gate_battle', 'escape_without_orc', 'dwarf_challenges', 'dwarf_fight', 'dwarf_result', 'dwarf_passage']),
+            new Set(['polar_mountains', 'polar_beast_fight', 'polar_beast_win', 'polar_beast_retreat']),
+            new Set(['free_kingdom_border', 'ending_orliant_denied']),
+            new Set(['orliant_gate', 'ending_success_free'])
+        ];
+
+        const JOURNEY_STAGE_LABELS = ['聖國立斐爾斯', '救援準備', '王朝邊境', '食人族荒林', '獸人與矮人', '極地雪山', '自由國度邊境', '自由國度・奧莉安特'];
+
+        function updateJourneyMap(sceneName) {
+            const steps = [...document.querySelectorAll('.journey-step')];
+            const caption = document.getElementById('journeyCaption');
+            const progress = document.getElementById('journeyProgress');
+            let stageIndex = JOURNEY_STAGES.findIndex(stage => stage.has(sceneName));
+            if (sceneName === 'travel_stop') {
+                const returnStage = JOURNEY_STAGES.findIndex(stage => stage.has(travelReturnScene));
+                if (returnStage >= 0) stageIndex = returnStage;
+            }
+            if (sceneName === 'ending_orliant_denied') stageIndex = JOURNEY_STAGES.length - 2;
+            else if (sceneName && /^end/.test(sceneName)) stageIndex = JOURNEY_STAGES.length - 1;
+            if (stageIndex < 0) stageIndex = 0;
+
+            steps.forEach((step, index) => {
+                step.classList.toggle('is-complete', index < stageIndex);
+                step.classList.toggle('is-active', index === stageIndex);
+                if (index === stageIndex) step.setAttribute('aria-current', 'step');
+                else step.removeAttribute('aria-current');
+            });
+            if (caption) caption.textContent = `第 ${stageIndex + 1} / ${JOURNEY_STAGES.length} 站・${JOURNEY_STAGE_LABELS[stageIndex]}`;
+            if (progress) progress.style.width = `${stageIndex * (100 / steps.length)}%`;
+        }
+
+        function updateHUD() {
+            const moneyDisplay = document.getElementById('moneyDisplay');
+            const hungerFill = document.getElementById('hungerFill');
+            const hungerValue = document.getElementById('hungerValue');
+            const hungerBar = document.querySelector('.hunger[role="progressbar"]');
+            const hungerPercent = 100 - Math.max(0, Math.min(100, hunger));
+            if (moneyDisplay) moneyDisplay.textContent = `金錢: ${money} ${hasEscort ? '| 護送: 是' : ''} ${weapon ? '| 武器: ' + weapon.name : ''} | 行會好感: ${merchantFavor}`;
+            if (hungerFill) hungerFill.style.width = `${hungerPercent}%`;
+            if (hungerFill) hungerFill.classList.toggle('is-critical', hungerPercent >= 80);
+            if (hungerValue) hungerValue.textContent = `${hungerPercent}%`;
+            if (hungerBar) hungerBar.setAttribute('aria-valuenow', String(hungerPercent));
+        }
+
+        function showGameOver(message) {
+            gameOverMessage = message || '遊戲結束';
+            currentRoadEventId = null;
+            pendingNext = null;
+            const storyContent = document.getElementById('storyContent');
+            const choicesContainer = document.getElementById('choicesContainer');
+            storyContent.innerHTML = '';
+            const p = document.createElement('p');
+            p.textContent = gameOverMessage;
+            storyContent.appendChild(p);
+            choicesContainer.innerHTML = '';
+            const btn = document.createElement('button');
+            btn.className = 'restart-btn';
+            btn.textContent = '重新開始';
+            btn.onclick = () => restartGame();
+            choicesContainer.appendChild(btn);
+            saveProgress();
+        }
+
+        function resetGameState() {
+            money = 50;
+            hunger = 60;
+            hasEscort = false;
+            safeRoute = false;
+            pendingNext = null;
+            weapon = null;
+            combatPotionBonus = 0;
+            merchantFavor = 0;
+            banditAlly = false;
+            travelReturnScene = 'border';
+            currentSceneName = 'intro';
+            currentRoadEventId = null;
+            pendingNext = null;
+            gameOverMessage = '';
+        }
+
+        function restartGame() {
+            gameStarted = true;
+            resetGameState();
+            updateHUD();
+            renderScene('intro');
+        }
+
+        function chooseRoadEvent() {
+            // 根據 merchantFavor 調整 merchant 事件權重
+            const baseWeights = {
+                bandits: 1,
+                monster: 1,
+                merchant: 1,
+                caravan_bandits: 0.8,
+                caravan_monster: 0.8,
+                storm: 0.9,
+                traveler: 0.9
+            };
+            const weighted = [];
+            roadEvents.forEach(ev => {
+                if (ev.id === 'cannibal_market' || ev.id === 'monster') return;
+                let w = baseWeights[ev.id] || 1;
+                if (ev.id === 'merchant') w = w * (0.2 + merchantFavor / 100);
+                // 如果玩家與土匪為盟友，商人出現機會再降一層
+                if (banditAlly && ev.id === 'merchant') w = w * 0.5;
+                // push ev id w times scaled
+                const count = Math.max(0, Math.round(w * 10));
+                for (let i=0;i<count;i++) weighted.push(ev);
+            });
+            if (weighted.length === 0) return roadEvents[Math.floor(Math.random()*roadEvents.length)];
+            return weighted[Math.floor(Math.random()*weighted.length)];
+        }
+
+        function triggerRoadEvent(nextScene) {
+            if (safeRoute) {
+                safeRoute = false;
+                if (ENDING_ACHIEVEMENTS.some(achievement => achievement.id === nextScene)) recordEndingAchievement(nextScene);
+                renderScene(nextScene);
+                return;
+            }
+            if (nextScene === 'cannibal_territory' && Math.random() < 0.45) {
+                renderRoadEvent(roadEvents.find(event => event.id === 'cannibal_market'), nextScene);
+                return;
+            }
+            // 減少護送時事件發生機率或影響
+            if (hasEscort && !REGIONAL_MONSTERS[nextScene] && Math.random() < 0.8) {
+                if (ENDING_ACHIEVEMENTS.some(achievement => achievement.id === nextScene)) recordEndingAchievement(nextScene);
+                renderScene(nextScene);
+                return;
+            }
+            const regionalMonster = REGIONAL_MONSTERS[nextScene];
+            const evt = regionalMonster && Math.random() < (hasEscort ? 0.2 : 0.45)
+                ? { id: 'monster', title: regionalMonster.title, text: regionalMonster.text, choices: [{ text: '迎戰魔物（可能獲得獎勵）' }, { text: '撤退避開（消耗體力）' }] }
+                : chooseRoadEvent();
+            renderRoadEvent(evt, nextScene);
+        }
+
+        function renderRoadEvent(evt, nextScene) {
+            pendingNext = nextScene;
+            currentRoadEventId = evt.id;
+            const storyContent = document.getElementById('storyContent');
+            const choicesContainer = document.getElementById('choicesContainer');
+            const sceneIcon = document.getElementById('sceneIcon');
+            updateJourneyMap(nextScene);
+            if (sceneIcon) sceneIcon.innerHTML = ICON_SVGS[evt.id] || '';
+            storyContent.innerHTML = '';
+            choicesContainer.innerHTML = '';
+            const h = document.createElement('h3'); h.textContent = evt.title; storyContent.appendChild(h);
+            const p = document.createElement('p'); p.textContent = evt.text; storyContent.appendChild(p);
+
+            const eventChoices = evt.id === 'merchant' ? buildMerchantChoices(nextScene) : evt.choices;
+            eventChoices.forEach((c, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn ' + (i%2===0? 'primary':'secondary');
+                const keys = ['star','heart','spark'];
+                btn.innerHTML = (ICON_SVGS[keys[i % keys.length]] || ICON_SVGS.star) + ("<span>"+c.text+"</span>");
+                btn.onclick = () => {
+                    const merchantItem = evt.id === 'merchant' ? findMerchantItem(c.itemId) : null;
+                    const cannibalPurchase = evt.id === 'cannibal_market'
+                        ? (c.text.includes('便宜肉乾') ? 5 : c.text.includes('密封乾糧') ? 15 : 0)
+                        : 0;
+                    const purchasePrice = (merchantItem ? getMerchantPrice(merchantItem.price) : 0) || cannibalPurchase;
+                    if (purchasePrice && money < purchasePrice) {
+                        alert(`金錢不足，需要 ${purchasePrice} 金錢。`);
+                        return;
+                    }
+                    let foodOutcome = '';
+                    let merchantOutcome = '';
+                    hunger = Math.max(0, hunger - 5);
+                    if (evt.id === 'bandits') {
+                        if (c.text.indexOf('交錢')>=0) { money = Math.max(0, money-20); }
+                        if (c.text.indexOf('反抗')>=0) {
+                            hunger = Math.max(0, hunger-15);
+                            const r = Math.random();
+                            if (r < 0.2) { money = 0; }
+                            else if (r < 0.6) { money += 30; }
+                            else { money = Math.max(0, money-10); }
+                        }
+                        if (c.text.indexOf('加入')>=0 || c.text.indexOf('加入土匪')>=0) {
+                            // 加入土匪：立即小利，但商人好感下降與之後商人事件減少
+                            money += 20;
+                            banditAlly = true;
+                            merchantFavor = Math.max(0, merchantFavor - 30);
+                        }
+                    }
+                    if (evt.id === 'monster') {
+                        if (c.text.includes('戰鬥') || c.text.includes('迎戰')) {
+                            const base = Math.min(0.95, 0.35 + (hunger / 400) + (weapon ? weapon.bonus : 0) + combatPotionBonus);
+                            combatPotionBonus = 0;
+                            const win = Math.random() < base;
+                            if (win) money += 25;
+                            else { hunger = Math.max(0, hunger - 20); money = Math.max(0, money - 10); }
+                        } else if (c.text.includes('逃跑') || c.text.includes('撤退')) {
+                            hunger = Math.max(0, hunger - 15);
+                        }
+                    }
+                    if (evt.id === 'caravan_bandits' || evt.id === 'caravan_monster') {
+                        if (c.text.indexOf('救援')>=0) {
+                            hunger = Math.min(100, hunger + 30);
+                            if (evt.id === 'caravan_bandits') {
+                                merchantFavor = Math.min(100, merchantFavor + 35);
+                                if (Math.random() < 0.7) money += 25;
+                            } else {
+                                merchantFavor = Math.min(100, merchantFavor + 20);
+                            }
+                        }
+                        if (c.text.indexOf('視而不見')>=0) { money = Math.max(0,money-5); }
+                    }
+                    if (evt.id === 'storm') {
+                        hunger = Math.max(0, hunger - (c.text.includes('石屋') ? 5 : 15));
+                    }
+                    if (evt.id === 'traveler' && c.text.includes('食物補給')) {
+                        hunger = Math.min(100, hunger + 15);
+                        merchantFavor = Math.min(100, merchantFavor + 5);
+                    }
+                    if (evt.id === 'cannibal_market' && cannibalPurchase) {
+                        money -= cannibalPurchase;
+                        if (c.text.includes('便宜肉乾') && Math.random() < 0.55) {
+                            hunger = Math.max(0, hunger - 30);
+                            foodOutcome = '肉乾已經腐壞！莉娜吃下後更餓了，飢餓度大幅上升。';
+                        } else {
+                            hunger = Math.min(100, hunger + 25);
+                            foodOutcome = c.text.includes('密封乾糧')
+                                ? '密封乾糧保存良好，莉娜吃飽後恢復了體力。'
+                                : '幸運地，這批肉乾還能食用，莉娜補充了一些體力。';
+                        }
+                    }
+                    if (evt.id === 'merchant' && merchantItem) {
+                        money -= purchasePrice;
+                        if (merchantItem.type === 'food') {
+                            if (merchantItem.spoiledChance && Math.random() < merchantItem.spoiledChance) {
+                                hunger = Math.max(0, hunger - 25);
+                                merchantOutcome = `${merchantItem.name}變質了！莉娜吃下後飢餓度上升。`;
+                            } else {
+                                hunger = Math.min(100, hunger + merchantItem.satiety);
+                                merchantOutcome = `已購買${merchantItem.name}，莉娜的飢餓度降低。`;
+                            }
+                        } else if (merchantItem.type === 'weapon') {
+                            weapon = { name: merchantItem.name, bonus: merchantItem.bonus };
+                            merchantOutcome = `已購買${merchantItem.name}，戰力提升。`;
+                        } else if (merchantItem.type === 'potion' && merchantItem.satiety) {
+                            hunger = Math.min(100, hunger + merchantItem.satiety);
+                            merchantOutcome = `已使用${merchantItem.name}，莉娜恢復了一些體力。`;
+                        } else if (merchantItem.type === 'potion' && merchantItem.combatBonus) {
+                            combatPotionBonus = Math.max(combatPotionBonus, merchantItem.combatBonus);
+                            merchantOutcome = `${merchantItem.name}已備妥，下一場戰鬥可提升勝率。`;
+                        }
+                    }
+
+                    currentRoadEventId = null;
+                    pendingNext = null;
+                    updateHUD();
+                    if (hunger <= 0) { showGameOver(foodOutcome || '莉娜因飢餓而倒下，救援旅程結束。'); return; }
+                    if (evt.id === 'merchant' && !evt.fromTravelStop && nextScene === 'cannibal_territory' && c.text.includes('離開')) {
+                        if (Math.random() < 0.45) renderRoadEvent(roadEvents.find(event => event.id === 'cannibal_market'), nextScene);
+                        else renderScene(nextScene);
+                    } else {
+                        if (ENDING_ACHIEVEMENTS.some(achievement => achievement.id === nextScene)) recordEndingAchievement(nextScene);
+                        renderScene(nextScene);
+                    }
+                    if (foodOutcome) setSaveStatus(foodOutcome, c.text.includes('便宜肉乾') && foodOutcome.includes('腐壞'));
+                    if (merchantOutcome) setSaveStatus(merchantOutcome, merchantOutcome.includes('變質'));
+                };
+                choicesContainer.appendChild(btn);
+            });
+            saveProgress();
+        }
+
+        function handleChoice(choice) {
+            if (choice.next === 'intro') {
+                restartGame();
+                return;
+            }
+            if (choice.requiredMoney && money < choice.requiredMoney) {
+                alert(`需要 ${choice.requiredMoney} 金錢才能完成救援，目前只有 ${money}。`);
+                return;
+            }
+            const deltaMoney = choice.money || 0;
+            if (deltaMoney < 0 && (money + deltaMoney) < 0) { alert('金錢不足。'); return; }
+            // 每次行動消耗飽足值，代表莉娜的飢餓度上升。
+            hunger -= 5;
+            if (choice.hunger) hunger += choice.hunger;
+            if (choice.money) money += choice.money;
+            if (choice.requiredMoney) money -= choice.requiredMoney;
+            hunger = Math.max(0, Math.min(100, hunger));
+            updateHUD();
+            if (hunger <= 0) { showGameOver('莉娜的飢餓度已達極限，無法繼續旅程。'); return; }
+
+            // 戰鬥選項
+            if (choice.fight) {
+                const base = Math.min(0.95, 0.35 + (hunger / 400) + (weapon ? weapon.bonus : 0) + combatPotionBonus); // 補給、裝備和藥水都會提升勝率
+                combatPotionBonus = 0;
+                const win = Math.random() < base;
+                if (win) {
+                    money += 20;
+                    updateHUD();
+                    renderScene(choice.fightWinNext || 'orc_presentation');
+                } else {
+                    hunger = Math.max(0, hunger - 20);
+                    money = Math.max(0, money - 20);
+                    updateHUD();
+                    if (hunger <= 0) { showGameOver('莉娜因飢餓而倒下，救援旅程結束。'); return; }
+                    renderScene(choice.fightLoseNext || 'plan');
+                }
+                return;
+            }
+
+            // 特殊 effect 屬性（像是設定護送）
+            if (typeof choice.effect === 'function') {
+                try { choice.effect(); } catch(e){}
+            }
+
+            if (choice.admissionAttempt) {
+                const approvalChance = Math.min(0.9, 0.2 + merchantFavor * 0.004 + (hasEscort ? 0.15 : 0) + (money >= 60 ? 0.1 : 0));
+                const endingId = Math.random() < approvalChance ? 'ending_success_free' : 'ending_orliant_denied';
+                recordEndingAchievement(endingId);
+                renderScene(endingId);
+                return;
+            }
+
+            if (choice.next === 'travel_stop' && currentSceneName !== 'travel_stop') {
+                travelReturnScene = currentSceneName;
+            }
+
+            if (choice.resumeTravel) {
+                renderScene(travelReturnScene);
+                return;
+            }
+
+            if (choice.openMerchant) {
+                const shopScene = currentSceneName === 'travel_stop' ? travelReturnScene : currentSceneName;
+                const regionNames = { forest: '荒林', border: '邊境', mountain: '雪山', dwarf: '矮人帝國', free: '自由國度' };
+                const regionName = regionNames[getMerchantRegion(shopScene)] || '沿途';
+                renderRoadEvent({ id: 'merchant', title: `${regionName}旅行商店`, text: `${regionName}商人拿出當地貨物。行會好感 ${merchantFavor}，目前折扣 ${Math.round(getMerchantDiscount() * 100)}%。`, fromTravelStop: true }, shopScene);
+                return;
+            }
+
+            if (!choice.travel && choice.next && ENDING_ACHIEVEMENTS.some(achievement => achievement.id === choice.next)) {
+                recordEndingAchievement(choice.next);
+            }
+
+            if (choice.travel) {
+                triggerRoadEvent(choice.next);
+                return;
+            }
+
+            renderScene(choice.next);
+        }
+
+        function renderScene(sceneName) {
+            const scene = gameStories[sceneName];
+            if (!scene) return;
+            const storyContent = document.getElementById('storyContent');
+            const choicesContainer = document.getElementById('choicesContainer');
+            const sceneIcon = document.getElementById('sceneIcon');
+            currentSceneName = sceneName;
+            currentRoadEventId = null;
+            gameOverMessage = '';
+            updateJourneyMap(sceneName);
+            storyContent.innerHTML = '';
+            choicesContainer.innerHTML = '';
+            if (sceneIcon) sceneIcon.innerHTML = ICON_SVGS[scene.icon] || '';
+            const paragraphs = scene.text.split('\n\n');
+            paragraphs.forEach(paragraph => { const p = document.createElement('p'); p.textContent = paragraph; storyContent.appendChild(p); });
+
+            // 支持動態選擇
+            let choices = scene.choices;
+            if (typeof scene.choices === 'string') {
+                try {
+                    const fn = new Function('hasEscort', 'return ' + scene.choices);
+                    choices = fn(hasEscort);
+                } catch(e) {
+                    choices = [];
+                }
+            }
+
+            choices.forEach((choice, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn ' + (idx % 2 === 0 ? 'primary' : 'secondary');
+                const keys = ['star','heart','spark'];
+                const key = keys[idx % keys.length];
+                btn.innerHTML = ICON_SVGS[key] || ICON_SVGS.star;
+                const span = document.createElement('span');
+                span.className = 'choice-text'; span.textContent = choice.text; btn.appendChild(span);
+
+                btn.onclick = () => handleChoice(choice);
+
+                choicesContainer.appendChild(btn);
+            });
+
+            storyContent.scrollTop = 0;
+            saveProgress();
+            if (ENDING_ACHIEVEMENTS.some(achievement => achievement.id === sceneName)) showEndingAnimation(sceneName);
+        }
+
+        // 載入已累積的成就；新旅程僅在玩家開始後建立。
+        loadAchievementCounts();
+        renderAchievements();
+        updateLoadButtons();
+        resetGameState();
+        updateHUD();
+    </script>
+<style>
+#an{position:fixed;inset:0;z-index:9999;background:#000;display:flex;align-items:center;cursor:pointer;font-family:serif}
+#an .st{position:relative;width:100%;height:min(78vh,130vw);overflow:hidden}
+#an svg{width:100%;height:100%;animation:zm 9s ease-out both}
+#an .ch{animation:in .8s cubic-bezier(.2,.9,.3,1) both}
+#an .ln{animation:sp .25s linear infinite;transform-origin:200px 150px}
+#an p{position:absolute;bottom:12px;left:5%;right:5%;margin:0;color:#fff;font-size:18px;text-align:center;text-shadow:0 0 4px #000,0 2px 4px #000}
+#an button{position:absolute;top:14px;right:14px;padding:8px 16px}
+#sndBtn{position:fixed;right:10px;bottom:10px;z-index:9000;padding:8px 12px;border-radius:20px}
+#pal{display:flex;gap:12px;align-items:center;margin:10px 0}#pal svg{width:90px;flex:none;border-radius:12px;background:#2b2a55}
+#pal div{flex:1}
+#qte{position:fixed;inset:0;z-index:9500;background:#160a20ee;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+#qte button{position:absolute;width:96px;height:96px;border-radius:50%;background:#ffd45c;font-size:20px;border:4px solid #fff}
+@keyframes zm{from{transform:scale(1.15)}to{transform:scale(1)}}
+@keyframes in{from{opacity:0;translate:60px 0}}
+@keyframes sp{50%{transform:rotate(4deg);opacity:.4}}
+@media(prefers-reduced-motion:reduce){#an *{animation:none!important}}
+</style>
+<script>
+(()=>{
+let ac,on=true,bond=0,talked='',beat=0;
+try{bond=+localStorage.getItem('rinne_bond')||0}catch(e){}
+const keep=()=>{try{localStorage.setItem('rinne_bond',bond)}catch(e){}};
+function tone(f,d=.12,type='sine',vol=.12,when=0,to){
+  if(!on||!ac)return;const t=ac.currentTime+when,o=ac.createOscillator(),g=ac.createGain();
+  o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);
+}
+const seq=(a,type,gap=.09)=>a.forEach((f,i)=>tone(f,.22,type,.1,i*gap));
+const S={click:()=>tone(660,.08,'triangle'),coin:()=>seq([988,1319],'square',.07),eat:()=>seq([200,260,200],'square'),
+travel:()=>seq([147,147,196],'triangle',.14),danger:()=>tone(440,.5,'sawtooth',.1,0,110),win:()=>seq([523,659,784,1047],'triangle'),
+lose:()=>seq([392,330,262,196],'sawtooth',.2),whoosh:()=>tone(120,.45,'sawtooth',.07,0,900),heart:()=>seq([784,988,1175],'sine')};
+function wake(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}
+document.addEventListener('pointerdown',wake,true);document.addEventListener('keydown',wake,true);
+document.addEventListener('click',e=>{if(e.target.closest('button'))S.click()},true);
+setInterval(()=>{if(on&&ac){const n=[220,262,330,392,330,294,262,196];tone(n[beat++%8],.55,'sine',.035)}},600);
+const sb=document.createElement('button');sb.id='sndBtn';sb.textContent='音效：開';
+sb.onclick=()=>{on=!on;hush();sb.textContent=on?'音效：開':'音效：關'};document.body.append(sb);
+
+/* 原創角色：who=lina|friend|hero|foe，mood=happy|sad|calm */
+const C={lina:['#f2a7c3','#7ad0e8','#f7f0ff'],friend:['#3b3f73','#f0b64a','#37806b'],hero:['#6b4330','#63b36b','#3d5a99'],foe:['#181422','#ff3b4e','#251b33']};
+function chara(who,mood='calm'){
+  const [h,e,c]=C[who],long=who==='lina';
+  const eye=x=>mood==='happy'?`<path d="M${x-9} 76q9-12 18 0" fill="none" stroke="#3a2030" stroke-width="4"/>`
+   :`<ellipse cx="${x}" cy="76" rx="8" ry="${who==='foe'?4:11}" fill="${e}" stroke="#2a1830" stroke-width="3"/><circle cx="${x+3}" cy="71" r="3.5" fill="#fff"/>`;
+  return `<path d="M${long?'20 190Q5 30 70 18Q135 30 120 190Z':'28 100Q15 15 70 18Q128 20 112 100Z'}" fill="${h}"/>
+  <path d="M25 200Q30 130 70 125Q110 130 115 200Z" fill="${c}" stroke="#1d1530" stroke-width="3"/><path d="M52 128L70 150L88 128" fill="#fff"/>
+  <rect x="61" y="108" width="18" height="22" fill="#f2c3a8"/>
+  <path d="M34 62Q34 110 70 122Q106 110 106 62Q100 30 70 30Q40 30 34 62Z" fill="#ffe0cc" stroke="#7a4a50" stroke-width="2"/>
+  ${eye(53)}${eye(87)}
+  <path d="M${mood==='sad'?'61 104q9-8 18 0':mood==='happy'?'60 97q10 14 20 0Z':'63 100q7 4 14 0'}" fill="#c4526a" stroke="#8a2f48" stroke-width="2"/>
+  ${who==='foe'?'<path d="M30 80Q70 100 110 80V118Q70 140 30 118Z" fill="#251b33"/>':'<g fill="#ff8fa3" opacity=".45"><ellipse cx="45" cy="92" rx="8" ry="4"/><ellipse cx="95" cy="92" rx="8" ry="4"/></g>'}
+  <path d="M28 78Q22 20 70 17Q120 20 112 78L100 50L92 66L84 42L70 64L62 42L48 68L44 48Z" fill="${h}"/>
+  <path d="M45 30Q65 20 90 28" fill="none" stroke="#fff" stroke-width="3" opacity=".5"/>
+  ${long?C.lina[3]||'<path d="M95 30l18-10-3 20zM95 30l-8-16 18 4z" fill="#e0436a"/>':''}`;
+}
+const BG={night:['#0b0d2a','#4b2d6b'],dawn:['#5b7fd1','#ffc48a'],warm:['#3a2140','#e08a55'],dark:['#08060c','#5a1020'],day:['#6ec3f4','#e9fbd0']};
+/* 鏡頭：[背景, 角色[[誰,表情,x,大小]], 台詞, 音效] */
+function play(shots,done,min=7000){
+  const w=document.createElement('div');w.id='an';w.setAttribute('role','dialog');w.tabIndex=0;
+  let i=-1,t,type;
+  const end=()=>{hush();clearTimeout(t);clearInterval(type);w.remove();done&&done()};
+  const next=()=>{
+    clearTimeout(t);clearInterval(type);if(++i>=shots.length)return end();
+    const [bg,cast,line,fx,sp,prop]=shots[i],[a,b]=BG[bg];
+    let lines='';for(let k=0;k<24;k++){const r=k*Math.PI/12;lines+=`M${200+420*Math.cos(r)} ${150+420*Math.sin(r)}L${200+170*Math.cos(r+.03)} ${150+170*Math.sin(r+.03)}L${200+420*Math.cos(r+.06)} ${150+420*Math.sin(r+.06)}Z`}
+    w.querySelector('.st').innerHTML=`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs>
+    <rect x="-400" y="-300" width="1200" height="900" fill="url(#sky)"/><circle cx="320" cy="60" r="32" fill="#fff6d0" opacity=".9"/>
+    <path d="M-400 240L40 170L110 230L220 150L330 235L400 190L800 260V600H-400Z" fill="#14102a" opacity=".55"/>
+    ${fx==='danger'||fx==='whoosh'?`<path class="ln" d="${lines}" fill="#fff" opacity=".35"/>`:''}
+    ${cast.map(([p,m,x,s],n)=>`<g transform="translate(${x} ${300-200*s}) scale(${s})"><g class="ch" style="animation-delay:${n*.25}s">${C[p]?chara(p,m):npc(p)}</g></g>`).join('')}${prop?`<text class="pr" x="200" y="235" font-size="64" text-anchor="middle">${prop}</text>`:''}</svg><p></p>`;
+    const p=w.querySelector('p');let n=0;type=setInterval(()=>{p.textContent=line.slice(0,++n);if(n%3===0)tone(520,.03,'square',.02);if(n>=line.length)clearInterval(type)},55);
+    S[fx]&&S[fx]();hush();
+    speak(sp||(line[0]==='「'&&cast.length?(cast.some(c=>c[0]==='lina')?'lina':cast[0][0]):'narr'),line);
+    const born=Date.now(),wait=()=>{const age=Date.now()-born;if(age<min||(window.speechSynthesis&&speechSynthesis.speaking&&age<16000))t=setTimeout(wait,400);else next()};wait();
+  };
+  w.innerHTML='<div class="st"></div><button type="button">略過動畫</button>';
+  w.onclick=e=>e.target.tagName==='BUTTON'?end():next();
+  w.onkeydown=e=>{if(e.key==='Escape')end();else if(e.target===w&&(e.key==='Enter'||e.key===' '))next()};
+  document.body.append(w);w.focus();next();
+}
+const old=document.getElementById('beginOpening'),btn=old.cloneNode(true);old.replaceWith(btn);
+btn.onclick=()=>{wake();play([
+ ['night',[],'神聖王朝的夜晚，鐘聲響起。一名少女逃出了高牆。','whoosh'],
+ ['night',[['lina','sad',140,1.2]],'「不能停下來……被抓到就完了。」','whoosh'],
+ ['dark',[['foe','calm',30,1.1],['foe','calm',220,1.35]],'「找到她了。別讓她跑掉！」','danger'],
+ ['night',[['friend','calm',120,1.45]],'「妳快走，這裡交給我！」','whoosh'],
+ ['night',[['lina','sad',130,1.35]],'「可是……你怎麼辦？」','heart'],
+ ['warm',[['hero','calm',130,1.35]],'「先進來。在這裡，暫時沒人找得到妳們。」','heart'],
+ ['warm',[['friend','sad',40,1.2],['lina','sad',230,1.05]],'「拜託你，帶她去奧莉安特。」','heart','friend'],
+ ['warm',[['hero','calm',50,1.25],['lina','calm',220,1.15]],'「我不保證路上平安，但我不會丟下妳。」','heart','hero'],
+ ['dawn',[['lina','happy',130,1.35]],'「嗯。我想親眼看看，自由是什麼樣子。」','win'],
+ ['dawn',[['hero','calm',50,1.25],['lina','happy',220,1.15]],'輪迴　～破堯前夕的叛逆誓約～','win']],startGame)};
+
+const two=(m1,m2)=>[['hero',m1,50,1.2],['lina',m2,220,1.15]];
+const END={
+ ending_success_free:[['dawn',two('happy','happy'),'「這裡就是……可以自己決定明天的地方？」','win']],
+ ending_completed:[['warm',two('happy','happy'),'「有燈、有熱湯，今晚可以安心睡了。」','win']],
+ ending_reject:[['night',[['friend','calm',130,1.3]],'「剩下的交給我們。你把消息送到了。」','heart']],
+ ending_guardian:[['day',two('happy','happy'),'「我回來了！」　「歡迎回家。」','win']],
+ ending_slavery:[['dark',[['lina','sad',130,1.4]],'「我明明……相信過你。」','lose']],
+ ending_orliant_denied:[['night',two('sad','sad'),'「城門關上了……但路還沒走完吧？」','lose']]};
+showEndingAnimation=id=>{const x=END[id],info=ENDING_ACHIEVEMENTS.find(a=>a.id===id);if(!x)return;
+ if(id.startsWith('ending_duel'))return play(x);
+ const bad=id==='ending_slavery';
+ const EXTRA={ending_success_free:'穿過雪山與戰火，那扇城門終於為她敞開。',ending_completed:'一點一滴的準備，換來一個不必再逃的家。',ending_reject:'一個人做不到的事，交給值得信任的人一起完成。',ending_guardian:'許多年過去，當年的少女已能笑著說起那段旅程。',ending_slavery:'賞金冰冷，夜裡總會想起她最後的眼神。',ending_orliant_denied:'城門雖然關上，申請紀錄仍被保留著。'};
+ play([['night',[],EXTRA[id]||info.description,'whoosh'],...x,[x[0][0],[['lina',bad?'sad':'happy',130,1.5]],bad?'「我不會再輕易相信任何人了。」':id==='ending_orliant_denied'?'「下一次，我們再一起敲門。」':'「這一次，我的明天由我自己決定。」',bad?'lose':'heart'],[x[0][0],x[0][1],bad?'有些選擇，再也無法挽回。':bond>=5?'「謝謝你。這段路，我一輩子都不會忘。」':'旅程留下的回憶，還很淺很淺……',bad?'lose':'heart'],
+ [x[0][0],[],`－ ${info.title} －　完`,bad?'danger':'win']])};
+
+const pal=document.createElement('div');pal.id='pal';document.getElementById('storyContent').before(pal);
+const TALK=['「今天的風好舒服。」','「到了那邊，我想學讀書寫字。」','「你會累嗎？換我拿行李。」','「其實……有你在，我比較不怕了。」','「以後我也想幫助別人。」'];
+function drawPal(say){
+  const low=hunger<30,m=low?'sad':say?'happy':'calm';
+  pal.innerHTML=`<svg viewBox="0 0 140 160" aria-label="莉娜">${chara('lina',m)}</svg><div><b>莉娜</b>　羈絆 ${bond}<p>${say||(low?'「肚子……有點餓了。」':'「接下來要去哪裡？」')}</p><button type="button" class="choice-btn secondary">和莉娜說話</button></div>`;
+  const t=pal.querySelector('button');t.style.opacity=talked===currentSceneName?.5:1;
+  t.onclick=()=>{if(talked===currentSceneName)return tip('這個場景已經聊過了，前往下一個場景再聊吧');talked=currentSceneName;bond++;keep();S.heart();let s=TALK[(bond-1)%TALK.length];
+    if(bond%3===0){money+=10;updateHUD();saveProgress();s+='（她把撿到的硬幣交給你，金錢 +10）';S.coin()}drawPal(s);hush();speak('lina',s)};
+}
+const render=renderScene;renderScene=n=>{render(n);drawPal();if(/^ending/.test(n))pal.innerHTML=''};
+const fresh=startFreshGame;startFreshGame=()=>{bond=0;talked='';keep();fresh()};
+const over=showGameOver;showGameOver=m=>{pal.innerHTML='';S.lose();over(m)};
+
+function qte(done){
+  const q=document.createElement('div');q.id='qte';q.innerHTML='<h2>追兵的視線！3 秒內點中 4 次「閃避」</h2><button type="button">閃避</button>';
+  document.body.append(q);const b=q.querySelector('button');let hit=0;
+  const move=()=>{b.style.left=10+Math.random()*60+'%';b.style.top=30+Math.random()*50+'%'};
+  const end=ok=>{clearTimeout(t);q.remove();if(ok){money+=8;S.win()}else{let w=1;try{w+=+localStorage.getItem('rinne_wound')||0;localStorage.setItem('rinne_wound',w)}catch(e){}
+      hunger=Math.max(0,hunger-30);money=Math.max(0,money-20);S.danger();updateHUD();
+      if(w>=2||hunger<=0)return showGameOver('你被追兵打倒了……');tip('閃避失敗！你受了傷（體力 -30、金錢 -20），再失敗一次就會喪命')}
+    done();updateHUD();saveProgress();drawPal(ok?'「好厲害！還撿到盤纏了！」（金錢 +8）':'「你受傷了！要更小心……」')};
+  const t=setTimeout(()=>end(false),3000);
+  b.onclick=()=>{if(++hit>=4)end(true);else move()};move();b.focus();S.danger();
+}
+const act=handleChoice;handleChoice=c=>{
+  const go=()=>{act(c);if(c.money>0)S.coin();else if(c.hunger>0)S.eat();else if(c.travel)S.travel()};
+  if(c.travel&&Math.random()<.5)qte(go);else go();
+};
+/* ===== 回合制魔物戰 ===== */
+const css=document.createElement('style');css.textContent=`
+#bt{position:fixed;inset:0;z-index:9400;overflow:auto;background:radial-gradient(circle at 50% 20%,var(--c),#0a0712 75%);color:#fff;text-align:center;padding:12px}
+#bt .box{max-width:520px;margin:auto}#bt svg.foe{width:min(70vw,260px);animation:fl 2s ease-in-out infinite}
+#bt .bar{height:12px;background:#0008;border-radius:8px;overflow:hidden;margin:4px 0 10px}#bt .bar i{display:block;height:100%;background:#ff5468;transition:width .4s}
+#bt .me i{background:#55dc8b}#bt .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}#bt button{padding:12px;border-radius:10px;border:2px solid #fff6;background:#2a2148;color:#fff;font-size:16px}
+#bt button:disabled{opacity:.4}#bt .log{min-height:3.2em}#bt .dmg{position:absolute;left:0;right:0;font:bold 40px sans-serif;color:#ffe066;animation:up .8s forwards;pointer-events:none}
+#bt .hit{animation:sh .35s}@keyframes fl{50%{translate:0 -10px}}@keyframes sh{25%{transform:translateX(-18px);filter:brightness(3)}75%{transform:translateX(18px)}}@keyframes up{to{translate:0 -60px;opacity:0}}
+@media(prefers-reduced-motion:reduce){#bt *{animation-duration:.01s!important}}`;document.head.append(css);
+/* 名稱:[色, HP, 攻擊, 弱點(0斬 1火 2光), 外形, 大招, 提示] */
+const F={'邊境石像魔物':['#8d8f9c',80,12,2,'golem','石拳震地','胸口的紅色符文似乎怕光'],
+'荒林孢子獸':['#7fae4a',75,11,1,'shroom','毒孢爆散','菌傘很乾燥'],
+'山道裂爪獸':['#c2703d',85,14,0,'beast','裂空爪','牠的爪根沒有硬殼'],
+'地底晶甲獸':['#4cc4d6',100,13,0,'golem','晶刺衝撞','晶甲接縫可以劈開'],
+'洞穴影獸':['#6c48a8',85,14,2,'ghost','噬影','影子畏懼光'],
+'雪線狼魔':['#9bb6d8',95,15,1,'beast','寒月撲殺','野獸怕火'],
+'極地雪怪':['#bfe6f5',115,15,1,'golem','冰崩重擊','冰霜毛皮怕熱'],
+'霜翼魔物':['#6f9bff',105,16,1,'wing','霜息俯衝','翼膜結著薄霜'],
+'官道伏擊魔物':['#d4486a',120,16,2,'wing','終焉突襲','牠一直避開晨光'],
+'城門前的盤查':['#c9a548',70,9,2,'guard','嚴厲質問','誠意與信件最能打動守衛']};
+function art(kind,c){
+  const body={golem:'M55 190L40 110L15 130L25 70L70 55L80 20H125L135 55L180 70L190 135L162 115L148 190L115 190L102 150L90 190Z',
+  shroom:'M20 95Q30 15 100 15Q170 15 180 95Q140 110 130 100L145 185H55L70 100Q60 110 20 95Z',
+  beast:'M30 185L40 110L20 30L70 65Q100 50 130 65L180 30L160 110L170 185L130 160L100 190L70 160Z',
+  ghost:'M40 190Q20 40 100 20Q180 40 160 190L140 160L120 190L100 160L80 190L60 160Z',
+  wing:'M100 45L130 70L195 20L175 90L195 110L140 115L125 180L100 155L75 180L60 115L5 110L25 90L5 20L70 70Z',
+  guard:'M60 190V100Q40 80 55 55Q60 15 100 15Q140 15 145 55Q160 80 140 100V190Z'}[kind];
+  return `<svg class="foe" viewBox="0 0 200 200" role="img"><path d="${body}" fill="${c}" stroke="#120a1e" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M68 78l26 10-22 8zM132 78l-26 10 22 8z" fill="${kind==='guard'?'#222':'#ffef5c'}" stroke="#e8203c" stroke-width="2"/>
+  <path d="${kind==='guard'?'M82 120h36':'M72 118l11 14 9-12 8 14 8-14 9 12 11-14Z'}" fill="#fff" stroke="#120a1e" stroke-width="4"/></svg>`;
+}
+function battle(title,finish){
+  const [c,max,atk,weak,kind,ult,tip]=(f=>[f[0],Math.round(f[1]*1.3),Math.round(f[2]*1.25),...f.slice(3)])(F[title]||F['邊境石像魔物']),gate=kind==='guard';
+  const names=gate?['據理力爭','說出經歷','出示信件']:['⚔️ 刀劍斬擊','🔥 火焰魔法','✨ 光之魔法'];
+  const myMax=Math.round(50+hunger/2),power=1+(weapon?weapon.bonus:0)+combatPotionBonus;combatPotionBonus=0;
+  let hp=max,my=myMax,turn=0,guard=false,helped=false,combo=0,busy=false;
+  const b=document.createElement('div');b.id='bt';b.style.setProperty('--c',c+'99');b.setAttribute('role','dialog');
+  b.innerHTML=`<div class="box"><h2>${title}</h2><div class="bar"><i class="e"></i></div><div class="art" style="position:relative">${F[title].npc?`<svg class="foe" viewBox="0 0 140 180">${npc(F[title].npc)}</svg>`:art(kind,c)}</div>
+  <p class="log" aria-live="polite">${gate?'守衛':'魔物'}擋住了去路！（${tip}）</p><div>${gate?'信心':'體力'} <span></span></div><div class="bar me"><i class="m"></i></div>
+  <div class="acts">${[...names,'🛡️ 防禦','💗 莉娜支援',gate?'暫時退開':'🏃 撤退'].map(n=>`<button type="button">${n}</button>`).join('')}</div></div>`;
+  document.body.append(b);S.danger();
+  const fatal=title.startsWith('決鬥・')||currentSceneName==='polar_beast_fight';
+  const q=s=>b.querySelector(s),btns=[...b.querySelectorAll('button')],log=t=>q('.log').textContent=t;
+  const draw=()=>{q('.e').style.width=Math.max(0,hp/max*100)+'%';q('.m').style.width=Math.max(0,my/myMax*100)+'%';q('span').textContent=`${Math.max(0,my)} / ${myMax}`;btns.forEach((x,i)=>x.style.opacity=busy||(i===4&&helped)?.4:1)};
+  const pop=n=>{const d=document.createElement('div');d.className='dmg';d.style.top='40%';d.textContent=n;q('.art').append(d);setTimeout(()=>d.remove(),800);const s=q('.foe');s.classList.remove('hit');s.getBoundingClientRect();s.classList.add('hit')};
+  const over=(r)=>{busy=true;draw();log(r==='win'?(gate?'守衛點頭放行了！':'擊敗了！獲得 25 金錢。'):r==='lose'?gate?'守衛拒絕了你。':'你倒下了……':'你帶著莉娜先退開。');S[r==='win'?'win':'lose']();setTimeout(()=>{b.remove();if(r==='lose'&&!gate&&!title.startsWith('決鬥')){currentRoadEventId=null;pendingNext=null;showGameOver(`你被「${title}」打倒了……`)}else finish(r)},1600)};
+  btns.forEach((x,i)=>x.onclick=()=>{
+    if(busy)return tip(hp<=0||my<=0?'戰鬥已經結束了':'請等對方行動完再出招');
+    if(i===4&&helped)return tip('莉娜支援每場戰鬥只能用一次');
+    if(i===5)return over('flee');
+    busy=true;guard=i===3;let msg;
+    if(i<3){const w=i===weak;combo=w?combo+1:0;const crit=Math.random()<.12;
+      const d=Math.round((15+Math.random()*6)*power*(w?1.7:1)*(crit?1.5:1)*(1+Math.min(combo,3)*.1));hp-=d;pop(d);S[i===1?'whoosh':i===2?'heart':'travel']();
+      msg=(w?'命中弱點！':'')+(crit?'會心一擊！':'')+(combo>1?`${combo} 連擊！`:'')+`造成 ${d} 點。`}
+    else if(i===4){helped=true;my=Math.min(myMax,my+Math.min(35,18+bond*2));S.heart();msg='莉娜：「我也可以幫忙！」恢復了力氣。'}
+    else msg='你穩住架勢。';
+    log(msg);draw();if(hp<=0)return over('win');
+    setTimeout(()=>{turn++;const big=turn%3===0;let d=Math.round(atk*(big?2.2:1)*(.85+Math.random()*.3));
+      if(guard)d=Math.round(d*.3);
+      my-=d;S.danger();const nextBig=(turn+1)%3===0;
+      log(`${big?`【${ult}】`:'對方反擊，'}受到 ${d} 點。${guard?'擋下大部分傷害！':''}${nextBig?`⚠️ 下一回合要放「${ult}」，快防禦！`:''}`);
+      if(hp<=0)return over('win');if(my<=0)return over('lose');busy=false;draw()},800);
+  });
+  if(fatal){btns[5].hidden=true;log('生死決鬥！輸了就沒有回頭路。（'+tip+'）')}
+  draw();
+}
+const road=renderRoadEvent;renderRoadEvent=(evt,next)=>{
+  road(evt,next);if(evt.id!=='monster')return;
+  const first=document.getElementById('choicesContainer').querySelector('button');
+  first.onclick=()=>battle(evt.title,r=>{
+    if(r==='win'){money+=25;hunger=Math.max(0,hunger-10)}
+    else if(r==='lose'){hunger=Math.max(0,hunger-35);money=Math.max(0,money-10)}
+    else hunger=Math.max(0,hunger-20);
+    currentRoadEventId=null;pendingNext=null;updateHUD();
+    if(hunger<=0)return showGameOver('莉娜因體力耗盡而倒下，救援旅程結束。');
+    if(ENDING_ACHIEVEMENTS.some(a=>a.id===next))recordEndingAchievement(next);
+    renderScene(next);saveProgress();
+  });
+};
+/* ===== 全角色立繪與對話 ===== */
+const EAR=c=>`<path d="M36 72L4 52L34 94ZM104 72L136 52L106 94Z" fill="${c}" stroke="#3b4a2a" stroke-width="2"/>`;
+const helm=c=>`<path d="M26 64Q28 8 70 8Q112 8 114 64L100 52H40Z" fill="${c}" stroke="#222" stroke-width="3"/>`;
+const beard=c=>`<path d="M34 86Q70 108 106 86Q112 150 70 172Q28 150 34 86Z" fill="${c}" stroke="#3a2418" stroke-width="3"/><path d="M55 101q15 8 30 0" fill="none" stroke="#3a2418" stroke-width="3"/>`;
+const hood=c=>`<path d="M14 130Q8 6 70 6Q132 6 126 130L104 110Q122 34 70 34Q18 34 36 110Z" fill="${c}"/>`;
+/* key:[名字, 髮色, 眼色, 衣色, 膚色, 配件, 音高] */
+const N={
+ friend:['朋友','#3b3f73','#f0b64a','#37806b','',()=>'',420],
+ orc:['獸人女戰士','#7a1f2b','#ffcf33','#6b4a35','#8fbf6a',()=>EAR('#8fbf6a')+'<path d="M58 108l4-16 7 13ZM82 108l-4-16-7 13Z" fill="#fff"/>',180],
+ orclord:['獸人領主','#1f1a24','#ff8a2a','#7a2030','#7fae60',()=>EAR('#7fae60')+'<path d="M36 40L44 6L58 30L70 2L82 30L96 6L104 40Z" fill="#f2c14e"/>',160],
+ dwarf:['矮人守衛','#a6512b','#5a8fd0','#59606e','#f0bd98',()=>helm('#8b93a5')+beard('#a6512b'),140],
+ dwarfking:['矮人領袖','#ddd','#4aa3c8','#7a5a20','#eab08c',()=>helm('#e0b040')+beard('#e8e8ee'),120],
+ champ:['矮人冠軍','#2e2018','#d06030','#8a2e24','#e6a882',()=>beard('#3a2418'),110],
+ guard:['邊境守衛','#2d3550','#6c8fd6','#4a5a80','',()=>helm('#aab4c8'),260],
+ watcher:['守望者','#aaa','#5a9a80','#4d5a44','',()=>hood('#44513c'),230],
+ host:['旅店主人','#8a5a3a','#7a9a50','#b0603a','',()=>'<circle cx="70" cy="18" r="17" fill="#8a5a3a"/>',520],
+ rogue:['走私者','#222','#9ad040','#33283c','',()=>hood('#2c2438'),200],
+ bandit:['土匪頭子','#3a2418','#e04030','#54302a','#d9a07c',()=>'<path d="M30 58H110V42H30Z" fill="#b02a2a"/><path d="M40 62l24 30" stroke="#733" stroke-width="3"/>',150],
+ merchant:['路邊商人','#5a3a20','#40a0a0','#2f7a6a','',()=>'<path d="M14 46Q70 30 126 46Q100 34 96 12Q70 0 44 12Q40 34 14 46Z" fill="#c98a3a"/>',380],
+ traveler:['旅人','#c9a060','#4a80c0','#6a7a5a','',()=>hood('#7a5a3a'),340],
+ king:['食人族之王','#e8e2d0','#ff3030','#3a1e18','#b9795a',()=>'<path d="M30 50L20 6L48 36M110 50L120 6L92 36" stroke="#eee6cc" stroke-width="9" fill="none"/><path d="M36 92l22 6M104 92l-22 6" stroke="#c22" stroke-width="5"/>',90]};
+function npc(k){
+  if(k==='friend')return chara('friend');
+  const [,h,e,c,skin,extra]=N[k];C[k]=[h,e,c];
+  const art=chara(k).split('#ffe0cc').join(skin||'#ffe0cc');delete C[k];return art+extra();
+}
+const Q={
+ intro:[['friend','追兵還在附近。拜託，先聽聽她想去哪裡。','信我放在這裡了。']],
+ old_watchtower:[['watcher','溪谷那條路，換班時最安靜。','地圖收好，別讓別人看見。']],
+ roadside_inn:[['host','湯趁熱喝，房錢晚點再說。','北方下大雪了，毯子帶著吧。']],
+ traitor_smuggler:[['rogue','便宜、快速、保證安全……嘿嘿。','不信我？那你自己走啊。']],
+ smuggler_betray:[['rogue','要怪就怪你太好騙了！']],
+ border:[['guard','停下！通行理由是什麼？','最近查得很嚴。']],
+ cannibal_territory:[['king','外來者，這片林子是我的。','想過路，拿出你的膽量。']],
+ cannibal_fight:[['king','來吧！讓圖騰見證勝負！']],
+ orc_presentation:[['orclord','有意思。我欣賞敢上門談判的人。','我派最強的戰士護送你們。']],
+ orc_escort:[['orc','走我後面，小傢伙。','誰敢攔路，先問我的斧頭。','……她笑起來還挺可愛的。']],
+ dwarf_kingdom:[['dwarf','報上名來！礦山不歡迎麻煩。','鍛造爐今天很旺。']],
+ dwarf_escort_conflict:[['dwarf','獸人？舊帳還沒算清呢！'],['orc','要打就打，別只會瞪人。']],
+ orc_dwarf_duel:[['champ','讓我看看獸人的力氣。'],['orc','正合我意！']],
+ orc_dwarf_result:[['champ','哼……好身手。我認可你。'],['orc','你的盾也夠硬。']],
+ dwarf_mediation:[['dwarfking','古老的盟約，老夫沒有忘記。','說下去，我在聽。']],
+ dwarf_respected:[['dwarfking','今晚，獸人與矮人同桌。'],['orc','你們的麥酒不錯嘛。']],
+ dwarf_passage_orc:[['orc','我的任務到這裡了。保重。','別哭，戰士道別不掉眼淚……才怪。']],
+ dwarf_kingdom_alone:[['dwarf','沒帶那位大塊頭？請進請進！']],
+ dwarf_warrior_await:[['orc','事情不妙，他們認出她了。快走！']],
+ dwarf_escape_conflict:[['dwarf','站住！不准出城！'],['orc','想碰他們，先過我這關！']],
+ dwarf_gate_battle:[['orc','背後交給你，一起衝出去！']],
+ escape_without_orc:[['orc','……走啊！不要回頭！']],
+ dwarf_challenges:[['champ','敢上場，就值得敬一杯。','贏我可沒那麼容易。']],
+ dwarf_result:[['dwarfking','這張通行證，是勇氣的回禮。']],
+ free_kingdom_border:[['guard','你們撐過雪山了？先喝口熱茶。']],
+ orliant_gate:[['guard','名額有限，請出示文件。','我也希望能讓你們進去。']],
+ bandits:[['bandit','此路是我開，懂規矩吧？','要錢還是要麻煩？']],
+ merchant:[['merchant','來看看！乾糧、武器樣樣有。','看你順眼，才給這個價。']],
+ caravan_bandits:[['merchant','救命啊！貨要被搶光了！'],['bandit','少管閒事！']],
+ caravan_monster:[['merchant','怪物！拜託幫幫我們！']],
+ traveler:[['traveler','看你們累壞了，分一點吃的吧。','前面的橋昨天還能走。']],
+ cannibal_market:[['merchant','便宜肉乾喔～別問哪來的……是山豬啦！']]};
+const box=document.createElement('div');document.getElementById('storyContent').after(box);
+function cast(id){
+  if(!document.getElementById('an'))hush();box.innerHTML='';(Q[id]||[]).forEach(([k,...lines],n)=>{
+    const d=document.createElement('div');d.className='npc';let i=0,t;
+    d.innerHTML=`<svg viewBox="0 0 140 180" role="img" aria-label="${N[k][0]}">${npc(k)}</svg><div><b>${N[k][0]}</b><p></p><button type="button" class="choice-btn secondary">繼續交談</button></div>`;
+    const p=d.querySelector('p'),btn=d.querySelector('button');
+    const say=()=>{if(!d.isConnected)return;clearInterval(t);const s='「'+lines[i%lines.length]+'」';speak(k,s);let c=0;t=setInterval(()=>{p.textContent=s.slice(0,++c);if(c%3===0)tone(N[k][6],.04,'square',.025);if(c>=s.length)clearInterval(t)},40)};
+    btn.hidden=lines.length<2;btn.onclick=()=>{i++;hush();say()};box.append(d);setTimeout(say,n*1600);
+  });
+}
+const st=document.createElement('style');st.textContent=`.npc{display:flex;gap:12px;align-items:center;margin:10px 0;animation:in .6s both}.npc svg{width:96px;flex:none;border-radius:12px;background:linear-gradient(#4a3a72,#1d1836)}.npc div{flex:1}.npc:nth-child(2){flex-direction:row-reverse}@media(prefers-reduced-motion:reduce){.npc{animation:none}}`;document.head.append(st);
+const rs=renderScene;renderScene=id=>{rs(id);cast(id)};
+const rr=renderRoadEvent;renderRoadEvent=(evt,next)=>{rr(evt,next);cast(evt.id)};
+const go2=showGameOver;showGameOver=m=>{box.innerHTML='';go2(m)};
+/* ===== 開始畫面與餓倒結局 ===== */
+const ws=document.createElement('style');ws.textContent=`
+.cover-art{height:auto!important;min-height:0!important;padding:0!important;overflow:hidden;border-radius:16px;box-shadow:0 0 30px #9b6bff88}
+.cover-art::before,.cover-art::after{display:none!important}.cover-art svg{display:block;width:100%}
+.cv{animation:in 1s both}.cv2{animation:fl2 3s ease-in-out infinite}.ptl{animation:up2 6s linear infinite}
+@keyframes fl2{50%{translate:0 -5px}}@keyframes up2{from{translate:0 40px;opacity:0}30%{opacity:1}to{translate:0 -180px;opacity:0}}
+.start-title{animation:glow 3s ease-in-out infinite}@keyframes glow{50%{text-shadow:0 0 18px #ffcf6a,0 0 36px #c46bff}}
+#beginOpening{animation:pulse 1.8s infinite}@keyframes pulse{50%{transform:scale(1.05);box-shadow:0 0 22px #ffd45c}}
+#gameover{text-align:center;padding:18px;border-radius:16px;background:linear-gradient(#1d1430,#4a1830);color:#fff}
+#gameover h3{font:bold 34px serif;letter-spacing:6px;margin:4px;color:#ff8a9a}#gameover svg{width:100%;max-width:340px}
+@media(prefers-reduced-motion:reduce){.cv,.cv2,.ptl,.start-title,#beginOpening{animation:none}}`;document.head.append(ws);
+const at=(who,mood,x,y,s,d)=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="cv" style="animation-delay:${d}s"><g class="cv2" style="animation-delay:${d}s">${chara(who,mood)}</g></g></g>`;
+const dots=Array.from({length:18},(_,i)=>`<circle class="ptl" cx="${(i*67)%400}" cy="${120+(i*41)%120}" r="${1+i%3}" fill="#ffe9a8" style="animation-delay:-${i*.7}s"/>`).join('');
+const cover=document.querySelector('.cover-art');
+if(cover)cover.innerHTML=`<svg viewBox="0 0 400 250"><defs><linearGradient id="cvs" x2="0" y2="1"><stop stop-color="#120c36"/><stop offset=".65" stop-color="#6a3a7e"/><stop offset="1" stop-color="#f09a6a"/></linearGradient></defs>
+<rect width="400" height="250" fill="url(#cvs)"/><circle cx="200" cy="80" r="58" fill="#fff1c4" opacity=".85"/><path d="M0 200L70 130L130 190L210 120L300 195L360 140L400 180V250H0Z" fill="#1a1234"/>
+${at('foe','calm',-5,55,.75,.6)}${at('friend','calm',245,30,1.1,.3)}${at('hero','calm',55,50,1,.15)}${at('lina','happy',125,45,1.08,0)}${dots}</svg>`;
+const go3=showGameOver;showGameOver=m=>{
+  go3(m);
+  const sc=document.getElementById('storyContent'),dead=/打倒/.test(m||'');
+  sc.innerHTML=`<div id="gameover"><svg viewBox="0 0 300 200" role="img" aria-label="莉娜體力不支倒下"><g transform="translate(55 185) rotate(-78) scale(.9)">${chara('lina','sad')}</g><path d="M0 185H300" stroke="#fff5" stroke-width="3"/></svg>
+  <h3>${dead?'你已死亡':'旅程中斷'}</h3><p></p><p>${dead?'莉娜：「不要……快起來啊！」':'莉娜：「對不起……我走不動了……」'}</p><p>${dead?'提示：先到商店買好武器、吃飽再上路，大招前記得防禦。':'提示：飢餓時先找驛站打工買食物，遇到商人也記得備糧。'}</p></div>`;
+  sc.querySelector('p').textContent=m||'遊戲結束';
+  play(dead?[['dark',[['lina','sad',130,1.35]],'「不要……快起來啊！」','danger'],['dark',[],'－ 你已死亡 －','lose']]:[['dark',[['lina','sad',130,1.35]],'「肚子好餓……眼前越來越模糊……」','danger'],
+        ['night',[['hero','sad',130,1.35]],'「撐住！莉娜！莉娜——！」','whoosh'],
+        ['dark',[],'－ 旅程中斷 －','lose']]);
+};
+/* ===== 重置進度 ===== */
+function askReset(){
+  const d=document.createElement('div');d.setAttribute('role','alertdialog');d.setAttribute('aria-label','確認重置進度');
+  d.style.cssText='position:fixed;inset:0;z-index:9600;background:#000c;display:flex;align-items:center;justify-content:center;padding:20px';
+  d.innerHTML='<div style="background:#261c3e;color:#fff;padding:22px;border-radius:14px;max-width:340px;text-align:center"><h3>要重置全部進度嗎？</h3><p>成就次數、已解鎖結局、存檔和羈絆都會清除，無法復原。</p><button type="button" class="utility-button">取消</button> <button type="button" class="utility-button" style="background:#b8324a;color:#fff">確定重置</button></div>';
+  const [no,yes]=d.querySelectorAll('button');
+  no.onclick=()=>d.remove();
+  yes.onclick=()=>{
+    try{[SAVE_KEY,ACHIEVEMENT_KEY,'rinne_bond','rinne_stat','rinne_shop','rinne_wound'].forEach(k=>localStorage.removeItem(k))}catch(e){}
+    for(const k in achievementCounts)achievementCounts[k]=0;
+    location.reload();
+  };
+  document.body.append(d);no.focus();
+}
+['loadFromStart','loadButton'].forEach(id=>{
+  const ref=document.getElementById(id),x=document.createElement('button');
+  x.type='button';x.className='utility-button';x.textContent='重置進度';x.onclick=askReset;ref.after(x);
+});
+/* ===== 角色語音 ===== */
+function speak(who,text){
+  const sy=window.speechSynthesis;if(!on||!sy)return;
+  /* [音高, 語速] */
+  const V={narr:[1,.92],lina:[1.6,1],hero:[.95,1],friend:[1.15,1.05],foe:[.5,.85],orc:[.75,1.05],orclord:[.65,.9],dwarf:[.55,1.1],dwarfking:[.4,.82],champ:[.45,1],guard:[.85,1],watcher:[.7,.85],host:[1.25,.95],rogue:[1.3,1.15],bandit:[.6,1.15],merchant:[1.1,1.2],traveler:[1,.9],king:[.2,.8]};
+  const u=new SpeechSynthesisUtterance(text.replace(/[「」～－…（）]+/g,'，'));u.lang='zh-TW';
+  const zh=sy.getVoices().filter(v=>/^(zh|cmn)/i.test(v.lang)&&!/HK|yue/i.test(v.lang+v.name));
+  if(zh.length)u.voice=zh[Math.max(0,Object.keys(V).indexOf(who))%zh.length];
+  [u.pitch,u.rate]=V[who]||V.narr;sy.speak(u);
+}
+const hush=()=>window.speechSynthesis&&speechSynthesis.cancel();
+/* ===== 日常小劇場 ===== */
+const ps=document.createElement('style');ps.textContent='#an .pr{animation:bob 1s ease-in-out infinite}@keyframes bob{50%{translate:0 -14px;rotate:3deg}}';document.head.append(ps);
+const L=[['lina','happy',220,1.15]],H=['hero','calm',40,1.2],two2=m=>[H,['lina',m,220,1.15]];
+const MINI={
+ letter:[['night',two2('sad'),'信紙已經被翻得起了毛邊。','click','','✉️'],
+  ['night',[['friend','calm',130,1.35]],'「請先聽她的想法，再替她做決定。」','heart','friend','✉️'],
+  ['warm',two2('happy'),'「那……我想自己選。我們一起走吧。」','heart','lina','🕯️']],
+ rest:[['night',[['host','happy',40,1.2],...L],'「外面冷，快進來坐。熱湯馬上好。」','click','host','🏮'],
+  ['warm',two2('happy'),'「好暖喔……我好久沒有這樣慢慢喝湯了。」','eat','lina','🍲'],
+  ['night',[['lina','happy',130,1.35]],'這一晚，她沒有再被腳步聲驚醒。','heart','','💤']],
+ food:[['day',[['merchant','happy',40,1.2],...L],'「剛出爐的麵包，趁熱拿去！」','coin','merchant','🍞'],
+  ['day',two2('happy'),'「分你一半。兩個人吃比較好吃。」','eat','lina','🥖'],
+  ['warm',[['lina','happy',130,1.4]],'「吃飽了！我可以再走很遠。」','win','lina','😋']],
+ work:[['day',two2('calm'),'「這些貨箱交給我們吧。」','travel','hero','📦'],
+  ['day',[['merchant','calm',40,1.2],...L],'「手腳真俐落，蘋果都分得整整齊齊。」','click','merchant','🍎'],
+  ['warm',two2('happy'),'「這是我自己賺到的錢耶！」','coin','lina','🪙']],
+ scout:[['dawn',[['watcher','calm',40,1.2],H.slice(0,2).concat(230,1.15)],'「巡邏隊黃昏換班，走溪谷那條路。」','click','watcher','🗺️'],
+  ['day',two2('calm'),'「我把路標記住了：三棵松樹，然後左轉。」','heart','lina','🌲']]};
+const act2=handleChoice;handleChoice=c=>{
+  const t=c.text||'',ok=money+(c.money||0)>=0;
+  const k=c.next==='friend_letter'?'letter':c.next==='roadside_inn'?'rest':c.next==='old_watchtower'?'scout':
+    /短工|打工|搬運|工作/.test(t)?'work':/食物|乾糧|熱食|餐/.test(t)&&c.hunger>0?'food':'';
+  act2(c);
+  if(k&&ok&&!document.getElementById('an'))mini(k);
+};
+const road3=renderRoadEvent;renderRoadEvent=(evt,next)=>{
+  road3(evt,next);
+  document.querySelectorAll('#choicesContainer button').forEach(b=>{const f=b.onclick,t=b.textContent;b.onclick=e=>{
+    const before=money;f.call(b,e);
+    const k=/石屋|休息/.test(t)?'rest':money<before&&/麵|餅|肉|糧|食|湯|果/.test(t)?'food':'';
+    if(k&&!document.getElementById('an'))mini(k);
+  }});
+};
+/* ===== 無盡旅程、新結局、里程碑 ===== */
+let stat={floor:0,wins:0,meals:0,jobs:0};
+try{Object.assign(stat,JSON.parse(localStorage.getItem('rinne_stat')||'{}'))}catch(e){}
+const pick=a=>a[Math.random()*a.length|0];let lastF=-1,lastW=-1;
+const other=(n,last)=>(Math.max(0,last)+1+(Math.random()*(n-1)|0))%n;
+const FOOD=[['🍞','麵包','好鬆軟！裡面還是熱的。'],['🍲','蔬菜湯','連胡蘿蔔我都吃完了喔。'],['🍢','烤肉串','燙燙燙……可是好香！'],['🍎','蘋果','咔嚓！又脆又甜。'],['🥟','蒸餃','這一顆形狀像月亮耶。'],['🧀','起司','味道怪怪的……啊，越嚼越香！'],['🍯','蜂蜜餅','我要留一半明天吃。'],['🐟','烤魚','小心刺……我幫你挑！'],['🍓','野莓','酸得眼睛都瞇起來了！']];
+const JOB=[['📦','搬貨箱','我抬小的那一箱！'],['🌾','收麥子','麥穗搔得好癢喔。'],['📚','整理書架','這本有插畫！整理完可以看嗎？'],['🐑','看顧羊群','第三隻又偷跑了！'],['🌸','包花束','這朵送你，不算在貨裡。'],['✉️','分送信件','收到信的人笑得好開心。'],['🧺','晾床單','風一吹，像船帆一樣。'],['🥖','幫忙揉麵','我的臉上是不是有麵粉？'],['🔔','擦鐘樓銅鈴','噹——！啊，不小心敲響了。']];
+function mini(k){
+  if(k==='food')stat.meals++;if(k==='work')stat.jobs++;mark();
+  if(k!=='food'&&k!=='work')return play(MINI[k],null,3500);
+  const food=k==='food',a=food?FOOD:JOB,i=other(a.length,food?lastF:lastW);if(food)lastF=i;else lastW=i;
+  const [icon,name,line]=a[i],bg=pick(['day','warm','dawn']);
+  play([[bg,[['merchant','happy',40,1.2],['lina','calm',220,1.15]],food?pick(['「今天的'+name+'特別好！」','「給小客人多一點'+name+'。」']):pick(['「能幫我'+name+'嗎？」','「缺人手'+name+'，工錢照算！」']),'click','merchant',icon],
+    [bg,two2('happy'),'「'+line+'」',food?'eat':'travel','lina',icon],
+    [pick(['warm','night']),[['lina','happy',130,1.4]],pick(food?['「下次換我請你。」','「吃飽就有力氣趕路了！」','「這味道，我要記下來。」']:['「靠自己賺到錢的感覺真好。」','「明天我還想再試試看！」','「辛苦了，我們擊掌！」']),'win','lina',food?'😋':'🪙']],null,3500);
+}
+const MILE=[['floor','探索',[1,5,10,25,50,100,200],'次'],['wins','勝利',[1,5,15,30,60],'場'],['meals','美食',[1,10,30,60],'餐'],['jobs','勤勞',[1,10,30,60],'次'],['bond','羈絆',[3,8,15,30],'點'],['rich','持有金錢',[100,300,1000],'']];
+const mt=document.createElement('div');document.getElementById('achievementPanel').append(mt);
+function mark(){
+  stat.bond=Math.max(stat.bond||0,bond);stat.rich=Math.max(stat.rich||0,money);
+  try{localStorage.setItem('rinne_stat',JSON.stringify(stat))}catch(e){}
+  let got=0,all=0;const rows=MILE.flatMap(([k,n,t,u])=>t.map(v=>{all++;const ok=(stat[k]||0)>=v;got+=ok;return `<li style="opacity:${ok?1:.4}">${ok?'🏆':'🔒'} ${n} ${v}${u}</li>`})).join('');
+  mt.innerHTML=`<h3>里程碑成就 ${got}/${all}</h3><ul style="columns:2;list-style:none;padding:0">${rows}</ul>`;
+}
+/* [id, 名稱, 說明, 條件, 條件文字] */
+const NEW=[['end_bakery','晨光麵包店','兩人在奧莉安特開了一間麵包店。',()=>money>=100,'金錢 100'],['end_scholar','寫下明天的人','莉娜成為記錄旅程的學者。',()=>bond>=8,'羈絆 8'],['end_knight','守門的誓約','你成為守護旅人的騎士。',()=>stat.wins>=5,'勝利 5 場'],['end_map','世界的盡頭','兩人畫出第一張完整的大陸地圖。',()=>stat.floor>=20,'探索 20 次'],['end_chef','百味食堂','旅途的味道變成招牌菜。',()=>stat.meals>=10,'美食 10 餐'],['end_guild','互助工坊','你們幫助更多人找到工作與住處。',()=>stat.jobs>=10,'打工 10 次']];
+NEW.forEach(([id,title,description])=>{
+  ENDING_ACHIEVEMENTS.push({id,title,description});achievementCounts[id]=0;
+  gameStories[id]={icon:'star',text:description,choices:[{text:'繼續無盡旅程',next:'endless'},{text:'重新開始',next:'intro'}]};
+  END[id]=[['dawn',two('happy','happy'),'「原來明天，可以是我們自己做的。」','win']];
+});
+loadAchievementCounts();renderAchievements();
+Object.keys(gameStories).filter(k=>/^ending_(success|completed|guardian)/.test(k)).forEach(k=>{const c=gameStories[k].choices;if(Array.isArray(c))c.unshift({text:'後日談：展開無盡旅程',next:'endless'})});
+const hub=note=>{
+  gameStories.endless.text=`${note}\n\n已探索 ${stat.floor} 次。要去哪裡？`;mark();renderScene('endless');
+};
+const spend=n=>{hunger=Math.max(0,Math.min(100,hunger+n));updateHUD();if(hunger<=0){showGameOver('莉娜在漫長的旅途中餓倒了。');return true}};
+function explore(){
+  if(spend(-8))return;stat.floor++;const place=pick(['霧之森','星落湖','古王遺跡','風車平原','水晶洞窟','浮橋市鎮','楓紅山道','無人燈塔'])+'（第 '+stat.floor+' 站）',r=Math.random();
+  if(r<.4){fight(place);return}
+  const [msg,m,h]=pick([['發現一只舊寶箱！金錢 +30',30,0],['旅人分享了熱食。飽足 +25',0,25],['幫村民找回走失的小羊。金錢 +15',15,0],['突然下起大雨，體力消耗。',0,-10],['莉娜發現一片野莓叢。飽足 +15',0,15],['橋斷了，付錢請人擺渡。金錢 -10',-10,0],['流浪樂師為你們唱了一首歌。',0,0]]);
+  money=Math.max(0,money+m);if(spend(h))return;hub(`${place}：${msg}`);
+}
+gameStories.endless={icon:'checkpoint',text:'',choices:[
+  {text:'探索未知地點（隨機事件與魔物）',run:explore},
+  {text:'打工賺錢（+20 金錢）',run:()=>{if(spend(-8))return;money+=20;updateHUD();hub('今天的工作順利完成。');mini('work')}},
+  {text:'買食物（-10 金錢）',run:()=>{if(money<10)return hub('錢不夠了，先去打工吧。');money-=10;spend(30);hub('兩人飽餐一頓。');mini('food')}},
+  {text:'選擇定居（解鎖新結局）',run:()=>{
+    const box=document.getElementById('choicesContainer');box.innerHTML='';
+    NEW.forEach(([id,title,,ok,need])=>{const b=document.createElement('button');b.type='button';b.className='choice-btn secondary';b.textContent=ok()?title:`🔒 ${title}（需要${need}）`;b.style.opacity=ok()?1:.5;b.onclick=()=>{if(!ok())return tip(`尚未解鎖：需要${need}`);recordEndingAchievement(id);renderScene(id)};box.append(b)});
+    const back=document.createElement('button');back.type='button';back.className='choice-btn primary';back.textContent='返回';back.onclick=()=>hub('再走走看吧。');box.append(back)}}]};
+const bt0=battle;battle=(t,done)=>bt0(t,r=>{if(r==='win'){stat.wins++;mark()}done(r)});
+const act3=handleChoice;handleChoice=c=>{if(c.run)return c.run();act3(c);mark()};
+mark();
+/* ===== 100 結局、1000 魔物與登場動畫 ===== */
+const PL=['晨霧港','風車丘','星落湖','楓紅鎮','雪松村','水晶城','浮橋市','白沙灣','雲海寺','花見原'];
+const ROLE=[['麵包師','meals'],['醫師','jobs'],['劍士','wins'],['地圖師','floor'],['老師','bond'],['商人','rich'],['獵魔人','wins'],['廚師','meals'],['工匠','jobs'],['吟遊詩人','floor']];
+const NEED={meals:[2,2,'美食'],jobs:[2,2,'打工'],wins:[1,1,'勝利'],floor:[3,3,'探索'],bond:[2,1,'羈絆'],rich:[80,40,'持有金錢']};
+ROLE.forEach(([role,key],i)=>PL.forEach((place,j)=>{
+  const id=`end_x${i}_${j}`,title=`${place}的${role}`,description=`莉娜長大後，在${place}成為一位${role}，把曾經收到的善意傳給下一個人。`;
+  const v=NEED[key][0]+NEED[key][1]*j;
+  NEW.push([id,title,description,()=>(stat[key]||0)>=v,`${NEED[key][2]} ${v}`]);
+  ENDING_ACHIEVEMENTS.push({id,title,description});achievementCounts[id]=0;
+  gameStories[id]={icon:'star',text:description,choices:[{text:'繼續無盡旅程',next:'endless'},{text:'重新開始',next:'intro'}]};
+  END[id]=[[['day','dawn','warm','night'][(i+j)%4],two('happy','happy'),`「${place}，以後就是我們的家了。」`,'win']];
+}));
+loadAchievementCounts();renderAchievements();
+/* 魔物：屬性(10) × 種類(10) × 階級(10) */
+const EL=[['烈焰','#e0572f','🔥','dark',1],['寒冰','#7fc8f0','❄️','night',1],['雷鳴','#d9b92f','⚡','night',0],['劇毒','#6fae3a','☠️','dark',1],['暗影','#6a44a8','🌑','dark',2],['岩鎧','#8d8578','🪨','warm',0],['疾風','#4fbf9f','🌪️','day',0],['深海','#2f6fc4','🌊','night',2],['血月','#c23a5a','🌕','dark',2],['結晶','#c58be8','💎','dawn',0]];
+const SP=[['石像','golem'],['孢子獸','shroom'],['裂爪獸','beast'],['影靈','ghost'],['翼龍','wing'],['巨人','golem'],['毒菇王','shroom'],['狼魔','beast'],['怨魂','ghost'],['妖鳥','wing']];
+const RK=['幼體','遊蕩者','獵食者','守衛','狂戰士','隊長','領主','將軍','古王','災厄'];
+const HOW=['從地面裂縫鑽出','自樹梢一躍而下','踏著濃霧現身','撞碎岩壁衝來','從水面緩緩升起','在雷光中顯形','拖著長影逼近','自高空俯衝而下','掀起沙塵撲來','睜開沉睡的雙眼'];
+function monster(n){
+  const [el,col,icon,bg,weak]=EL[n%10],[sp,kind]=SP[(n/10|0)%10],rank=n/100|0,name=`${el}${sp}・${RK[rank]}`;
+  const scale=1+rank*.07+stat.floor*.015;
+  F[name]=[col,Math.round(70*scale),Math.round(10*(1+rank*.06+stat.floor*.008)),weak,kind,el+'衝擊',`圖鑑 No.${n+1}`];F[name].temp=1;
+  const shots=[[bg,[],`${el}的氣息湧現……牠${HOW[((n%10)+(n/10|0))%10]}！`,'whoosh','narr',icon],
+    [bg,[['hero','calm',40,1.2],['lina','sad',220,1.15]],`「小心！是${RK[rank]}級的${el}${sp}！」`,'danger','hero',icon]];
+  return {name,shots};
+}
+function fight(place){
+  stat.seen=stat.seen||[];let n=Math.random()*1000|0;
+  for(let i=0;i<1000&&stat.seen.includes(n);i++)n=(n+1)%1000;
+  if(!stat.seen.includes(n))stat.seen.push(n);stat.codex=stat.seen.length;mark();
+  const m=monster(n);
+  play(m.shots,()=>battle(m.name,w=>{if(w==='win'){money+=20+Math.min(stat.floor,80);updateHUD()}else if(spend(-20))return;hub(w==='win'?`你們在${place}打贏了！（圖鑑 ${stat.codex}/1000）`:`你們從${place}撤退了。`)}),2500);
+}
+MILE.push(['codex','圖鑑',[10,50,100,250,500,1000],'隻']);mark();
+/* ===== 生死決鬥 ===== */
+[['ending_duel_fallen','未竟的誓約','你在決鬥中倒下。莉娜帶著信逃進夜色，獨自踏上旅程。',[['dark',[['lina','sad',130,1.35]],'「你說過不會丟下我的……」','lose','lina'],['night',[],'誓約停在這裡。那封信，仍被她緊緊握在手中。','lose']]],
+ ['ending_duel_captured','失去的自由','你在決鬥中喪命，莉娜被抓走，淪為奴隸。',[['dark',[['foe','calm',30,1.1],['lina','sad',220,1.1]],'「人帶走。」','danger','foe'],['dark',[],'她被帶往高牆之內。沒有人知道，那道門何時能再打開。','lose']]]
+].forEach(([id,title,description,shots])=>{
+  ENDING_ACHIEVEMENTS.push({id,title,description});achievementCounts[id]=0;
+  gameStories[id]={icon:'star',text:description,choices:[{text:'重新開始，改變結局',next:'intro'}]};
+  END[id]=shots;
+});
+loadAchievementCounts();renderAchievements();
+Object.assign(F,{'決鬥・食人族之王':['#8a2a1e',95,13,1,'beast','圖騰狂斬','他身上的乾草飾物怕火'],
+ '決鬥・矮人冠軍':['#8a5a2e',90,13,0,'golem','熔爐重鎚','盔甲的皮帶可以斬斷'],
+ '決鬥・矮人冠軍與獸人':['#4f7a3a',90,13,2,'golem','盾擊衝鋒','他不習慣耀眼的反光'],
+ '決鬥・矮人警衛隊':['#59606e',100,13,1,'golem','列陣突擊','火光能打亂陣形']});
+[['食人族之王','king'],['矮人冠軍','champ'],['矮人冠軍與獸人','champ'],['矮人警衛隊','dwarf']].forEach(([n,k])=>F['決鬥・'+n].npc=k);
+function duel(name,win){
+  battle(name,r=>{
+    if(r==='win'){money+=20;updateHUD();return win()}
+    const id=Math.random()<.5?'ending_duel_captured':'ending_duel_fallen';
+    recordEndingAchievement(id);renderScene(id);
+  });
+}
+const act4=handleChoice;handleChoice=c=>{
+  const go=n=>()=>renderScene(n);
+  if(c.next==='resolve_cannibal_fight')return duel('決鬥・食人族之王',go('fight_result'));
+  if(c.next==='dwarf_fight'||c.next==='dwarf_fight_special')return duel('決鬥・矮人冠軍',go('dwarf_result'));
+  if(c.next==='orc_dwarf_result')return duel('決鬥・矮人冠軍與獸人',go('orc_dwarf_result'));
+  if(currentSceneName==='dwarf_gate_battle'&&c.travel)return duel('決鬥・矮人警衛隊',()=>act4(c));
+  if(currentSceneName==='polar_beast_fight'&&c.fight)return duel('極地雪怪',go(c.fightWinNext));
+  act4(c);
+};
+/* ===== 土匪戰、武器店、莉娜衣櫥 ===== */
+F['土匪頭子']=['#7a2a22',80,11,0,'beast','亂刀連砍','他腰帶鬆垮，正面劈開最有效'];F['土匪頭子'].npc='bandit';
+const road4=renderRoadEvent;renderRoadEvent=(evt,next)=>{
+  road4(evt,next);if(!/bandits/.test(evt.id))return;
+  document.querySelectorAll('#choicesContainer button').forEach(b=>{if(!/反抗|救援/.test(b.textContent))return;
+    b.onclick=()=>battle('土匪頭子',r=>{
+      if(r==='win'){money+=30;if(evt.id==='caravan_bandits'){hunger=Math.min(100,hunger+30);merchantFavor=Math.min(100,merchantFavor+35)}else hunger=Math.max(0,hunger-10)}
+      else{money=Math.max(0,money-20);hunger=Math.max(0,hunger-20)}
+      currentRoadEventId=null;pendingNext=null;updateHUD();
+      if(hunger<=0)return showGameOver('莉娜因體力耗盡而倒下，救援旅程結束。');
+      if(ENDING_ACHIEVEMENTS.some(a=>a.id===next))recordEndingAchievement(next);
+      renderScene(next);saveProgress();
+    });
+  });
+};
+const WP=[['rust','生鏽小刀',-.15,0],['stick','結實木棍',0,20],['knife','獵人短刀',.15,50],['sword','鐵製長劍',.3,90],['axe','矮人戰斧',.45,150],['oath','誓約聖劍',.7,300]];
+const FIT=[['plain','素白衣裳','#f7f0ff',0,'<path d="M95 30l18-10-3 20zM95 30l-8-16 18 4z" fill="#e0436a"/>'],
+['sky','天藍洋裝','#6fb7f0',30,'<path d="M95 30l18-10-3 20zM95 30l-8-16 18 4z" fill="#2f6fd0"/>'],
+['cloak','森林斗篷','#3f8a5a',50,'<path d="M20 120Q10 10 70 10Q130 10 120 120L108 90Q120 30 70 30Q20 30 32 90Z" fill="#2f6b45"/>'],
+['sakura','櫻花和服','#f49ac1',60,'<g fill="#ffd1e3" stroke="#e0679a"><circle cx="104" cy="34" r="9"/><circle cx="115" cy="48" r="6"/></g><path d="M40 140L90 200M100 140L60 185" stroke="#fff" stroke-width="6"/>'],
+['star','星夜禮服','#3b2f7a',100,'<path d="M104 18l5 12 13 1-10 9 3 13-11-7-11 7 3-13-10-9 13-1z" fill="#ffe066"/><circle cx="70" cy="160" r="7" fill="#ffe066"/>'],
+['crown','晨光公主裙','#f3d36a',200,'<path d="M46 26L50 4L60 18L70 0L80 18L90 4L94 26Z" fill="#ffd23f" stroke="#a97b10" stroke-width="2"/>']];
+let own={w:['rust'],f:['plain'],fit:'plain'};
+try{Object.assign(own,JSON.parse(localStorage.getItem('rinne_shop')||'{}'))}catch(e){}
+const saveOwn=()=>{try{localStorage.setItem('rinne_shop',JSON.stringify(own))}catch(e){}};
+function dress(){const f=FIT.find(x=>x[0]===own.fit)||FIT[0];C.lina=['#f2a7c3','#7ad0e8',f[2],f[4]]}
+const rusty=()=>({name:WP[0][1],bonus:WP[0][2]});
+function shop(){
+  document.getElementById('shop')?.remove();
+  const d=document.createElement('div');d.id='shop';d.setAttribute('role','dialog');d.setAttribute('aria-label','商店');
+  d.style.cssText='position:fixed;inset:0;z-index:9300;overflow:auto;background:#181030f5;color:#fff;padding:16px;text-align:center';
+  d.innerHTML=`<div style="max-width:480px;margin:auto"><h2>旅途商店</h2><p>金錢 ${money}　｜　目前武器：${weapon?weapon.name:'赤手空拳'}</p><svg viewBox="0 0 140 200" style="width:140px" aria-label="莉娜目前穿搭">${chara('lina','happy')}</svg><h3>武器</h3><div></div><h3>莉娜的衣櫥</h3><div></div><button type="button" class="choice-btn primary leave">離開商店</button></div>`;
+  const [wb,fb]=d.querySelectorAll('div>div');
+  const item=(box,list,have,id,name,price,using,info,equip)=>{const b=document.createElement('button'),has=have.includes(id);b.type='button';b.className='choice-btn secondary';
+    b.textContent=`${name}${info}　${using?'✔ 使用中':has?'換上':price+' 金錢'}`;b.style.opacity=using||(!has&&money<price)?.5:1;
+    b.onclick=()=>{if(using)return tip(`「${name}」已經在使用中`);if(!has&&money<price)return tip(`金錢不足，無法購買「${name}」，還差 ${price-money} 金錢`);if(!has){money-=price;have.push(id);S.coin()}equip();saveOwn();updateHUD();saveProgress();shop()};box.append(b)};
+  WP.forEach(([id,n,bonus,price])=>item(wb,WP,own.w,id,n,price,weapon&&weapon.name===n,`（傷害 ${Math.round((1+bonus)*100)}%）`,()=>{weapon={name:n,bonus}}));
+  const CITY={plan:'安全市集',preparations:'安全市集',work:'安全市集',dwarf_kingdom:'矮人帝國',dwarf_kingdom_alone:'矮人帝國',dwarf_respected:'矮人帝國',dwarf_mediation:'矮人帝國',endless:'奧莉安特'};
+  const city=!currentRoadEventId&&!gameOverMessage&&CITY[currentSceneName];
+  fb.previousElementSibling.textContent=city?`莉娜的衣櫥（${city}服裝店）`:'服裝店';
+  if(!city)fb.textContent='這裡沒有服裝店。到城市才能買衣服和換裝：安全市集、矮人帝國或奧莉安特。';
+  else FIT.forEach(([id,n,,price])=>item(fb,FIT,own.f,id,n,price,own.fit===id,'',()=>{own.fit=id;dress()}));
+  d.querySelector('.leave').onclick=()=>{d.remove();if(!currentRoadEventId&&!gameOverMessage&&!/^end/.test(currentSceneName))drawPal()};
+  document.body.append(d);
+}
+const sh=document.createElement('button');sh.type='button';sh.className='utility-button';sh.textContent='🛒 商店';sh.onclick=shop;
+document.querySelector('.hud').after(sh);
+const fresh2=startFreshGame;startFreshGame=()=>{own={w:['rust'],f:['plain'],fit:'plain'};saveOwn();dress();try{localStorage.removeItem('rinne_wound')}catch(e){}fresh2();weapon=rusty();saveProgress()};
+dress();
+function tip(msg){
+  document.getElementById('tip')?.remove();const d=document.createElement('div');d.id='tip';d.setAttribute('role','alert');d.textContent=msg;
+  d.style.cssText='position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:10000;width:max-content;max-width:86vw;background:#b8324a;color:#fff;padding:12px 18px;border-radius:10px';
+  document.body.append(d);setTimeout(()=>d.remove(),2800);
+}
+window.alert=tip;
+/* 定居即為最終結局 */
+NEW.forEach(([id])=>gameStories[id].choices=[{text:'重新開始',next:'intro'}]);
+})();
+</script>
+</body>
+</html>
